@@ -1,5 +1,5 @@
 (function(){'use strict';
-var L=window.LIB,app=document.getElementById('app'),EMAIL='smfy.youforever@gmail.com',SITE='مكتبة الوقف';
+var L=window.LIB,app=document.getElementById('app'),EMAIL='smfy.youforever@gmail.com',SITE='مكتبة الوقف',WAQF='وقفٌ لله تعالى عني، وعن والدي رحمه الله، ووالدتي حفظها الله، وعن جميع المسلمين';
 var byId={},byCat={},catById={};
 L.cats.forEach(function(c){catById[c.id]=c;byCat[c.id]=[]});
 L.books.forEach(function(b,i){b.i=i;byId[b.id]=b;byCat[b.cat].push(b);b._n=norm([b.title,b.full,b.author,b.desc,catById[b.cat].t].concat(b.recs.map(function(r){return r.who})).join(' '))});
@@ -21,7 +21,7 @@ function card(b){var l=LEG[b.legal];return '<li><a class="vol" href="#/book/'+b.
 // ---------- pages ----------
 function home(){setNav('home');title('');
  var last=lastRead(),h='<section class="hero"><h1>📚 '+SITE+'</h1><p class="tag">كتب إسلامية نافعة أوصى بها أهل العلم، للقراءة والتحميل مجانًا، مع مصدر كل تزكية.</p>'+
- '<div class="waqf"><span class="orn">❖</span>وقفٌ لله تعالى عن المسلمين، وعن والدي رحمه الله<small>نسأل الله أن يتقبله وأن ينفع به</small></div>'+
+ '<div class="waqf"><span class="orn">❖</span>'+WAQF+'<small>نسأل الله أن يتقبله وأن ينفع به</small></div>'+
  '<form class="search" id="hs"><input type="search" name="q" placeholder="ابحث باسم الكتاب أو المؤلف…" aria-label="بحث"><button class="btn">بحث</button></form>'+
  '<div class="stats"><span>'+nb(L.books.length)+'</span><span>'+ar(HOSTED.length)+' متاحة للقراءة هنا</span><span>'+ar(L.cats.length)+' أقسام</span></div></section>';
  if(last)h+='<div class="card"><b>📖 تابع القراءة:</b> '+(last.id?'<a href="#/read/'+last.id+'">'+esc(last.t)+'</a> — صفحة '+ar(last.p)+(last.n?' من '+ar(last.n):''):esc(last.t)+' (ملف من جهازك) — <a href="#/local">افتحه مرة أخرى</a>')+'</div>';
@@ -166,7 +166,7 @@ function mine(){setNav('mine');title('قراءاتي');var items=[];
  Promise.all(sv.map(function(id){return isSaved(byId[id]).then(function(s){return s?id:null})})).then(function(r){r=r.filter(Boolean);el.innerHTML=r.length?'<ul class="shelf">'+r.map(function(id){return card(byId[id])}).join('')+'</ul>':'لا يوجد. افتح صفحة كتاب متاح هنا واضغط «احفظه للقراءة دون اتصال».'})}
 function about(){setNav('');title('عن المكتبة');
  var nh=HOSTED.length,nf=L.books.filter(function(b){return b.legal==='free'}).length,nc=L.books.filter(function(b){return b.legal==='copyright'}).length;
- app.innerHTML='<h1>ℹ️ عن '+SITE+'</h1><div class="card"><p class="ded"><b>وقفٌ لله تعالى عن المسلمين، وعن والدي رحمه الله.</b></p><p>مكتبة مجانية تجمع كتبًا نافعة موثقة في العقيدة والحديث والتفسير والفقه والسيرة والرقائق واللغة، ليقرأها المسلم ويحمّلها دون حساب ولا إعلانات.</p></div>'+
+ app.innerHTML='<h1>ℹ️ عن '+SITE+'</h1><div class="card"><p class="ded"><b>'+WAQF+'</b></p><p>مكتبة مجانية تجمع كتبًا نافعة موثقة في العقيدة والحديث والتفسير والفقه والسيرة والرقائق واللغة، ليقرأها المسلم ويحمّلها دون حساب ولا إعلانات.</p></div>'+
  '<div class="card"><h2>🎓 منهج اختيار الكتب</h2><ul><li>لا يدخل كتاب إلا ومعه رابط يثبت أن عالمًا معتبرًا أوصى به أو أثنى عليه أو شرحه (أكثرها من الموقعين الرسميين للشيخ ابن باز والشيخ ابن عثيمين رحمهما الله).</li><li>ما لم نجد له تزكية موثقة لم ندخله، ولو كان مشهورًا.</li><li>نذكر سنة وفاة المؤلف حين تكون معروفة مشهورة، ونتركها عند عدم التثبت.</li></ul></div>'+
  '<div class="card"><h2>⚖️ حقوق النشر</h2><ul><li><b>متاح هنا ('+ar(nh)+'):</b> (١) نسخ مصوّرة لطبعات قديمة في الملك العام، (٢) ملفات PDF من «دار الإسلام» IslamHouse، وهي تنشر المواد المفتوحة الحقوق وتجيز لزوّارها نشرها بأي وسيلة دون تغيير المحتوى العلمي مع ذكر المصدر؛ ونعرضها كما هي دون أي تعديل وننسبها إليها في صفحة كل كتاب. لا نستضيف أي طبعة حديثة محققة بغير إذن.</li><li><b>روابط مجانية ('+ar(nf)+'):</b> كتب نحيل إلى قراءتها أو تحميلها مجانًا من مصدرها: دار الإسلام وموقع تراث وsunnah.com ومواقع العلماء الرسمية والمكتبة الشاملة، ولا نستضيف ملفاتها.</li><li><b>محفوظ الحقوق ('+ar(nc)+'):</b> لا ننشرها احترامًا لحقوق الحفظ، ونضع الروابط الرسمية للناشر أو الشراء.</li></ul></div>'+
  '<div class="card"><h2>🔒 الخصوصية والقراءة</h2><ul><li>لا حسابات ولا تعليقات ولا تتبع. موضع القراءة والعلامات تُحفظ على جهازك فقط.</li><li>يمكنك فتح أي ملف PDF من جهازك لقراءته هنا دون رفعه لأي مكان.</li><li>يمكنك حفظ الكتب المتاحة على جهازك لقراءتها دون اتصال.</li><li>قارئ PDF مبني على مكتبة pdf.js مفتوحة المصدر (Apache 2.0) ومستضاف داخل الموقع.</li></ul></div>'+
