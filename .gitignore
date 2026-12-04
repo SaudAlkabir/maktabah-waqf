@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+research/parsed/
+research/wt/
+research/shots/
+research/pdfhtml/
