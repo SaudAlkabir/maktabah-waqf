@@ -1,5 +1,5 @@
 import json,os,subprocess,sys
-sys.path.insert(0,'content'); import books
+sys.path.insert(0,'content'); import books, sources
 from urllib.parse import quote
 out=[]
 for b in books.B:
@@ -14,10 +14,15 @@ for b in books.B:
     if b['legal']=='hosted':
         f=f"books/{b['id']}.pdf"; p='docs/'+f
         pages=int([l for l in subprocess.run(['pdfinfo',p],capture_output=True,text=True).stdout.splitlines() if l.startswith('Pages:')][0].split()[1])
-        d=books.PD[b['pd']]
-        o.update(file=f,size=os.path.getsize(p),pages=pages,lic=d['basis'],
-          src={'t':'نسخة مصوّرة عن طبعة '+d['pub']+' سنة '+str(d['year'])+'م','u':books.IA+d['ia']},year=d['year'],start=d.get('start',1))
-        links=[]
+        if 'pd' in b:
+            d=books.PD[b['pd']]
+            o.update(file=f,size=os.path.getsize(p),pages=pages,lic=d['basis'],
+              src={'t':'نسخة مصوّرة عن طبعة '+d['pub']+' سنة '+str(d['year'])+'م','u':books.IA+d['ia']},year=d['year'],start=d.get('start',1))
+        else:
+            sid,fp=sources.IHF[b['ih']]
+            page=('https://islamhouse.com/ar/'+sid+'/') if isinstance(sid,str) else 'https://islamhouse.com/ar/books/%s/'%sid
+            o.update(file=f,size=os.path.getsize(p),pages=pages,lic=sources.IHBASIS,
+              src={'t':'دار الإسلام IslamHouse','u':page},orig=sources.D1+fp)
     if b['id']=='arbaeen': o['hadith']=json.load(open('content/hadith_arbaeen.json'))
     if b['legal']=='copyright': o['notice']=books.COPY
     o['links']=links
