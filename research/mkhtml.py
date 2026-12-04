@@ -34,16 +34,15 @@ for b in books.B:
     url='https://ar.wikisource.org/wiki/'+quote(m['title'].replace(' ','_'))
     perm=f"https://ar.wikisource.org/w/index.php?oldid={m['revid']}"
     death=f" (ت {b['death']}هـ)" if b.get('death') else ''
-    extra=f"<p>{b['extra']}</p>" if b.get('extra') else ''
+    extra=f"<p>{b['extra']}</p>" if (b.get('extra') and k=='arbaeen') else ''
     html=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>{b.get('full',b['title'])}</title><style>{CSS}</style></head><body>
 <section class="cover"><h1>{b.get('full',b['title'])}</h1><div class="au">{b['author']}{death}</div>
-<div class="lib">مكتبة الوقف — وقفٌ لله تعالى<br>saudalkabir.github.io/maktabah-waqf</div></section>
+<div class="lib">مكتبة الوقف<br>وقفٌ لله تعالى عن المسلمين، وعن والدي رحمه الله</div></section>
 <section class="lic"><h2>عن هذه النسخة</h2>
-<p>{books.WSLIC}</p>
-<p>مصدر النص: ويكي مصدر — <a href="{url}">{m['title']}</a><br>المراجعة المعتمدة: <a href="{perm}">{perm}</a> (جُلبت في 4 ديسمبر 2026).</p>
+<p>نسخة رقمية منقولة من ويكي مصدر (<a href="{url}">{m['title']}</a>) بترخيص CC BY-SA 4.0.</p>
 {extra}
-<p>هذه نسخة رقمية مُنضَّدة للقراءة، وقد تحتوي على أخطاء طباعية موروثة من المصدر. من وجد خطأً فليتفضل بمراسلتنا: smfy.youforever@gmail.com</p>
-<p>وقفٌ لله تعالى عن سعود الكبير ووالده رحمه الله وعن المسلمين أجمعين. يجوز نسخه وتوزيعه مجانًا مع ذكر المصدر والترخيص.</p></section>
+<p>وقد يقع فيها خطأ في الطباعة؛ فمن وجد خطأً فليتفضل بمراسلتنا: smfy.youforever@gmail.com</p>
+<p>وقفٌ لله تعالى عن المسلمين، وعن والدي رحمه الله.</p></section>
 <main>{body}</main></body></html>'''
     open(f'pdfhtml/{k}.html','w').write(html)
     print(k,len(html))
