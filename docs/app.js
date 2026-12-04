@@ -51,7 +51,7 @@ function hadithList(b){if(!b.hadith)return '';return '<div class="card"><h2>📜
 function book(id){var b=byId[id];if(!b)return notFound();setNav('books');title(b.title);var c=catById[b.cat],l=LEG[b.legal];
  var h='<div class="chips"><a href="#/books/'+c.id+'">'+c.e+' '+esc(c.t)+'</a></div><div class="bhead"><div class="bcov">'+img(b,'cvbig')+'</div><div class="binfo"><h1>'+esc(b.title)+'</h1>'+(b.full&&b.full!==b.title?'<div class="meta">'+esc(b.full)+'</div>':'')+
  '<div class="meta">✍️ '+esc(b.author)+death(b)+'</div><span class="badge big '+l[0]+'">'+l[1]+'</span><p>'+esc(b.desc)+'</p>';
- if(b.legal==='hosted'){h+='<div class="actions"><a class="btn pri" href="#/read/'+b.id+'">📖 اقرأ الآن</a><a class="btn" href="'+b.file+'" download="'+esc(b.title)+'.pdf">⬇️ تحميل PDF</a><button class="btn sec" id="off">💾 احفظه للقراءة دون اتصال</button></div><p class="small">PDF · '+ar(b.pages)+' صفحة · '+kb(b.size)+'</p>'}
+ if(b.legal==='hosted'){h+='<div class="actions"><a class="btn pri" href="#/read/'+b.id+'">📖 اقرأ الآن</a><a class="btn" href="'+b.file+'" download="'+esc(b.title)+'.pdf">⬇️ تحميل PDF</a><button class="btn sec" id="off">💾 احفظه للقراءة دون اتصال</button></div><p class="small">PDF · '+ar(b.pages)+' صفحة · '+kb(b.size)+'</p>'+loaderHtml('oload','oload',true)}
  else if(b.legal==='copyright'){h+='<div class="notice">⚖️ '+esc(b.notice)+'</div>'}
  if(b.links.length){var hp=b.links.some(function(k){return k.k==='pdf'});h+='<div class="actions">'+b.links.map(function(k){var pri=k.k==='pdf'||(k.k==='official')||(k.k==='read'&&!hp&&b.legal!=='hosted');return '<a class="btn '+(pri?'pri':'sec')+'" href="'+esc(k.u)+'" target="_blank" rel="noopener">'+(k.k==='pdf'?'⬇️ ':k.k==='read'?'📖 ':'🔗 ')+esc(k.t)+'</a>'}).join('')+'</div>'}
  h+='</div></div><div class="card"><h2>🎓 من أوصى به؟</h2><ul class="recs">'+b.recs.map(function(r){return '<li><b>'+esc(r.who)+':</b> <span class="q">'+esc(r.q)+'</span><a href="'+esc(r.url)+'" target="_blank" rel="noopener">المصدر: '+esc(r.src)+' ↗</a></li>'}).join('')+'</ul><p class="small">ما بعد اسم العالم نصُّ كلامه أو خلاصته، والعبرة بالمصدر المرتبط.</p></div>';
@@ -59,35 +59,80 @@ function book(id){var b=byId[id];if(!b)return notFound();setNav('books');title(b
  h+=hadithList(b)+dorarBox();
  h+='<div class="card"><h2>✉️ خطأ أو اقتراح؟</h2><p>إن وجدت خطأً في بيانات هذا الكتاب أو رابطًا لا يعمل فراسلنا، وجزاك الله خيرًا.</p><a class="btn sec" href="'+mail('تصحيح: '+b.title)+'">راسلنا بخصوص هذا الكتاب</a></div>';
  app.innerHTML=h;
- var ob=document.getElementById('off');if(ob){if(!('caches' in window)){ob.disabled=true;ob.textContent='الحفظ دون اتصال غير مدعوم في هذا المتصفح'}else{isSaved(b).then(function(s){if(s)markSaved(ob,b)});ob.onclick=function(){if(ob.dataset.saved){unsave(b).then(function(){delete ob.dataset.saved;ob.textContent='💾 احفظه للقراءة دون اتصال'});return}ob.disabled=true;ob.textContent='جاري الحفظ…';saveOffline(b).then(function(){ob.disabled=false;markSaved(ob,b)},function(){ob.disabled=false;ob.textContent='تعذّر الحفظ، حاول مرة أخرى'})}}}}
+ var ob=document.getElementById('off');if(ob){if(!('caches' in window)){ob.disabled=true;ob.textContent='الحفظ دون اتصال غير مدعوم في هذا المتصفح'}else{isSaved(b).then(function(s){if(s)markSaved(ob,b)});ob.onclick=function(){if(ob.dataset.saved){unsave(b).then(function(){delete ob.dataset.saved;ob.textContent='💾 احفظه للقراءة دون اتصال'});return}ob.disabled=true;ob.textContent='جاري الحفظ…';var ol=document.getElementById('oload');if(ol){ol.hidden=false;setLoadProgress('oload',0,0)}saveOffline(b,function(l,t){setLoadProgress('oload',l,t)}).then(function(){hideLoader('oload');ob.disabled=false;markSaved(ob,b)},function(){hideLoader('oload');ob.disabled=false;ob.textContent='تعذّر الحفظ، حاول مرة أخرى'})}}}}
 function markSaved(ob,b){ob.dataset.saved='1';ob.textContent='✅ محفوظ على جهازك (اضغط للإزالة)'}
 var BOOKS_CACHE='maktabah-books-v2';
 function abs(u){return new URL(u,location.href).href}
-function saveOffline(b){return caches.open(BOOKS_CACHE).then(function(c){return c.add(abs(b.file))}).then(function(){var s=S.get('saved',[]);if(s.indexOf(b.id)<0)s.push(b.id);S.set('saved',s)})}
+function saveOffline(b,onProg){
+ var url=abs(b.file);
+ return fetch(url).then(function(r){
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  var total=parseInt(r.headers.get('Content-Length')||'0',10)||b.size||0;
+  if(!r.body||!r.body.getReader){
+   return r.arrayBuffer().then(function(buf){
+    if(onProg)onProg(buf.byteLength,buf.byteLength);
+    return caches.open(BOOKS_CACHE).then(function(c){return c.put(url,new Response(buf,{headers:{'Content-Type':'application/pdf','Content-Length':String(buf.byteLength)}}))});
+   });
+  }
+  var recvd=0,chunks=[],reader=r.body.getReader();
+  function pump(){return reader.read().then(function(x){if(x.done)return;chunks.push(x.value);recvd+=x.value.byteLength;if(onProg)onProg(recvd,total);return pump()})}
+  return pump().then(function(){
+   if(onProg)onProg(recvd,recvd||total||1);
+   var blob=new Blob(chunks,{type:'application/pdf'});
+   return caches.open(BOOKS_CACHE).then(function(c){return c.put(url,new Response(blob,{status:200,headers:{'Content-Type':'application/pdf','Content-Length':String(recvd)}}))});
+  });
+ }).then(function(){var s=S.get('saved',[]);if(s.indexOf(b.id)<0)s.push(b.id);S.set('saved',s)})}
 function unsave(b){return caches.open(BOOKS_CACHE).then(function(c){return c.delete(abs(b.file))}).then(function(){S.set('saved',S.get('saved',[]).filter(function(x){return x!==b.id}))})}
 function isSaved(b){return caches.open(BOOKS_CACHE).then(function(c){return c.match(abs(b.file))}).then(function(m){return !!m},function(){return false})}
+
+
+function loaderHtml(cls,id,hidden){return '<div class="'+cls+'" id="'+id+'"'+(hidden?' hidden':'')+' role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-label="جاري تحميل الكتاب">'+
+ '<div class="rload-wrap"><svg class="rload-ring" viewBox="0 0 100 100" aria-hidden="true">'+
+ '<circle class="rload-track" cx="50" cy="50" r="42"/>'+
+ '<circle class="rload-bar" cx="50" cy="50" r="42"/></svg>'+
+ '<div class="rload-pct" id="'+id+'-pct">…</div></div>'+
+ '<div class="rload-lbl" id="'+id+'-lbl">جاري التحميل…</div></div>'}
+var RING=2*Math.PI*42;
+function setLoadProgress(id,loaded,total){var el=document.getElementById(id);if(!el)return;el.hidden=false;var bar=el.querySelector('.rload-bar'),pctEl=document.getElementById(id+'-pct'),lbl=document.getElementById(id+'-lbl');
+ if(total>0){var pct=Math.round(loaded/total*100);if(pct<1&&loaded>0)pct=1;if(loaded>=total)pct=100;if(pct<1)pct=1;
+  el.classList.remove('indet');el.setAttribute('aria-valuenow',String(pct));
+  if(bar)bar.style.strokeDashoffset=String(RING*(1-pct/100));
+  if(pctEl)pctEl.textContent=ar(pct)+'٪';
+  if(lbl)lbl.textContent=pct>=100?'جاري عرض الصفحة…':'جاري التحميل…'}
+ else{el.classList.add('indet');el.removeAttribute('aria-valuenow');
+  if(bar)bar.style.strokeDashoffset='';
+  if(pctEl)pctEl.textContent='…';
+  if(lbl)lbl.textContent=loaded>0?('تم تحميل '+kb(loaded)):'جاري التحميل…'}}
+function hideLoader(id){var el=document.getElementById(id);if(el)el.hidden=true}
 
 // ---------- reader ----------
 var pdfjsP=null,V=null;
 function loadPdfjs(){if(!pdfjsP)pdfjsP=import(abs('vendor/pdfjs/pdf.min.mjs')).then(function(m){m.GlobalWorkerOptions.workerSrc=abs('vendor/pdfjs/pdf.worker.min.mjs');return m});return pdfjsP}
 function readerShell(t,extra){return '<div class="rtitle">'+esc(t)+'</div><div class="rbar" id="rbar">'+
  '<button id="prev" aria-label="الصفحة السابقة">→ السابقة</button><span><input id="pg" type="number" min="1" inputmode="numeric" aria-label="رقم الصفحة"> / <span id="pn">…</span></span><button id="next" aria-label="الصفحة التالية">التالية ←</button>'+
- '<button id="zo" aria-label="تصغير">−</button><button id="fit" aria-label="ملء العرض">↔</button><button id="zi" aria-label="تكبير">+</button><button id="bm" aria-label="علامة مرجعية">🔖</button>'+(extra||'')+'</div><div class="bms" id="bms"></div><div class="stage" id="stage"><div class="rmsg" id="rmsg">جاري فتح الكتاب…</div><canvas id="cv" hidden></canvas></div>'+'<details class="rdorar"><summary>🔎 تحقق من حديث</summary>'+dorarBox()+'</details>'}
+ '<button id="zo" aria-label="تصغير">−</button><button id="fit" aria-label="ملء العرض">↔</button><button id="zi" aria-label="تكبير">+</button><button id="bm" aria-label="علامة مرجعية">🔖</button>'+(extra||'')+'</div><div class="bms" id="bms"></div><div class="stage" id="stage">'+loaderHtml('rload','rload',false)+'<div class="rmsg" id="rmsg" hidden></div><canvas id="cv" hidden></canvas></div>'+'<details class="rdorar"><summary>🔎 تحقق من حديث</summary>'+dorarBox()+'</details>'}
 function openDoc(src,key,t,meta){
  if(V&&V.doc){try{V.doc.destroy()}catch(e){}}
  var pos=S.get('pos:'+key,null);V={key:key,t:t,meta:meta||{},page:pos&&pos.p||(meta&&meta.start)||1,fit:true,zoom:1,doc:null,task:null};var my=V;
- return loadPdfjs().then(function(pdfjs){return src().then(function(data){return pdfjs.getDocument({data:data,cMapUrl:abs('vendor/pdfjs/cmaps/'),cMapPacked:true,standardFontDataUrl:abs('vendor/pdfjs/standard_fonts/'),isEvalSupported:false}).promise})}).then(function(doc){
-  if(V!==my){doc.destroy();return}V.doc=doc;if(V.page>doc.numPages)V.page=1;
+ setLoadProgress('rload',0,0);
+ return loadPdfjs().then(function(pdfjs){
+  var opts={cMapUrl:abs('vendor/pdfjs/cmaps/'),cMapPacked:true,standardFontDataUrl:abs('vendor/pdfjs/standard_fonts/'),isEvalSupported:false,disableRange:true,disableStream:true};
+  function attach(task){task.onProgress=function(p){if(V===my)setLoadProgress('rload',p.loaded,p.total||0)};return task.promise}
+  if(typeof src==='string'){opts.url=src;return attach(pdfjs.getDocument(opts))}
+  return src().then(function(data){if(V!==my)return null;setLoadProgress('rload',data.byteLength||1,data.byteLength||1);opts.data=data;return attach(pdfjs.getDocument(opts))})
+ }).then(function(doc){
+  if(!doc)return;if(V!==my){doc.destroy();return}
+  V.doc=doc;if(V.page>doc.numPages)V.page=1;
   document.getElementById('pn').textContent=ar(doc.numPages);document.getElementById('pg').max=doc.numPages;
-  document.getElementById('rmsg').hidden=true;document.getElementById('cv').hidden=false;wire();render()
- }).catch(function(e){var m=document.getElementById('rmsg');if(m)m.innerHTML='تعذّر فتح الملف'+(navigator.onLine?'':' (أنت غير متصل، ولم يُحفظ هذا الكتاب على جهازك)')+'.<br><small>'+esc(e&&e.message||e)+'</small>';console.warn(e)})}
-function render(){if(!V||!V.doc)return;var my=V,n=V.page;
- V.doc.getPage(n).then(function(page){if(V!==my)return;var st=document.getElementById('stage'),cv=document.getElementById('cv');if(!st||!cv)return;
+  document.getElementById('cv').hidden=false;wire();return render()
+ }).then(function(){if(V===my)hideLoader('rload')}).catch(function(e){hideLoader('rload');var m=document.getElementById('rmsg');if(m){m.hidden=false;m.innerHTML='تعذّر فتح الملف'+(navigator.onLine?'':' (أنت غير متصل، ولم يُحفظ هذا الكتاب على جهازك)')+'.<br><small>'+esc(e&&e.message||e)+'</small>'}console.warn(e)})}
+function render(){if(!V||!V.doc)return Promise.resolve();var my=V,n=V.page;
+ var done=V.doc.getPage(n).then(function(page){if(V!==my)return;var st=document.getElementById('stage'),cv=document.getElementById('cv');if(!st||!cv)return;
   var w=st.clientWidth-12,v1=page.getViewport({scale:1}),sc=V.fit?Math.min(w/v1.width,2.2):V.zoom;V.zoom=sc;var dpr=Math.min(window.devicePixelRatio||1,2.5),vp=page.getViewport({scale:sc*dpr});
   cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);cv.style.width=Math.floor(vp.width/dpr)+'px';cv.style.height=Math.floor(vp.height/dpr)+'px';
   if(V.task){try{V.task.cancel()}catch(e){}}V.task=page.render({canvasContext:cv.getContext('2d'),viewport:vp});
   return V.task.promise.then(function(){cv.dataset.rendered=n},function(e){if(!e||e.name!=='RenderingCancelledException')console.warn(e)})});
- document.getElementById('pg').value=n;S.set('pos:'+V.key,{p:n,n:V.doc.numPages,t:V.t,id:V.meta.id||null,at:Date.now()});S.set('last',V.key);bmUI()}
+ document.getElementById('pg').value=n;S.set('pos:'+V.key,{p:n,n:V.doc.numPages,t:V.t,id:V.meta.id||null,at:Date.now()});S.set('last',V.key);bmUI();return done}
 function go(n){if(!V||!V.doc)return;n=Math.max(1,Math.min(V.doc.numPages,n|0));if(n===V.page)return;V.page=n;render();var st=document.getElementById('stage');if(st)st.scrollTop=0;window.scrollTo(0,0)}
 function bmUI(){var b=S.get('bm:'+V.key,[]),btn=document.getElementById('bm'),box=document.getElementById('bms');if(!btn)return;btn.classList.toggle('on',b.indexOf(V.page)>=0);
  box.innerHTML=b.length?'<span class="small">علاماتك:</span>'+b.sort(function(x,y){return x-y}).map(function(p){return '<button data-p="'+p+'">ص '+ar(p)+'</button>'}).join(''):''}
@@ -102,7 +147,7 @@ var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(funct
 function read(id,p){var b=byId[id];if(!b||b.legal!=='hosted')return book(id);setNav('read');title('قراءة: '+b.title);
  app.innerHTML=readerShell(b.title,'<a href="'+b.file+'" download="'+esc(b.title)+'.pdf" aria-label="تحميل">⬇️</a><a href="#/book/'+b.id+'" aria-label="عن الكتاب">ℹ️</a>');
  var key='b:'+b.id;if(p)S.set('pos:'+key,Object.assign(S.get('pos:'+key,{}),{p:+p}));
- openDoc(function(){return fetch(b.file).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()})},key,b.title,{id:b.id,start:b.start})}
+ openDoc(abs(b.file),key,b.title,{id:b.id,start:b.start})}
 function local(){setNav('local');title('افتح ملفًا من جهازك');
  app.innerHTML='<h1>📂 اقرأ ملف PDF من جهازك</h1><div class="drop"><p>اختر ملف PDF من جهازك ليُعرض هنا مباشرة.<br><b>لا يُرفع الملف إلى أي خادم</b>؛ يُقرأ داخل متصفحك فقط، ويُحفظ موضع قراءتك وعلاماتك على جهازك.</p><input type="file" id="lf" accept="application/pdf,.pdf"><p class="small">لمتابعة القراءة لاحقًا: افتح الملف نفسه مرة أخرى، وسنعيدك إلى آخر صفحة.</p></div><div id="lv"></div>';
  document.getElementById('lf').onchange=function(){var f=this.files&&this.files[0];if(!f)return;setNav('read');title(f.name);
