@@ -27,12 +27,13 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/naskh.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css?v=9">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('fs');if(f)document.documentElement.style.setProperty('--fs',f+'px')}catch(e){}</script>
+<script>try{if(localStorage.getItem('lang')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr';document.write('<link rel="stylesheet" href="en.css?v=10"><script src="en.js?v=10"><\/script>')}var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('fs');if(f)document.documentElement.style.setProperty('--fs',f+'px')}catch(e){}</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#/"><img src="icon.svg" alt="" width="32" height="32"><span>مكتبة الوقف</span></a>
   <div class="top-actions">
+    <button class="icon-btn" id="langBtn" type="button" lang="en" aria-label="English" title="English" style="width:auto;padding:0 .65rem;font-size:.85rem;font-weight:700">English</button>
     <a class="icon-btn" href="#/books" aria-label="بحث في الكتب">🔍</a>
     <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي">🌓</button>
     <button class="icon-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
@@ -55,6 +56,6 @@
 </nav>
 <footer class="foot">جهد فردي قد يقع فيه الخطأ، ويحتاج إلى مراجعة أهل العلم · <a href="#/about">منهج المكتبة</a> · لاقتراح كتاب أو تصحيح خطأ: <a href="mailto:smfy.youforever@gmail.com?subject=%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%88%D9%82%D9%81" dir="ltr">smfy.youforever@gmail.com</a></footer>
 <script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

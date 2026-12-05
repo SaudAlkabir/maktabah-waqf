@@ -1,0 +1,20 @@
+html[lang=en]{--h:Georgia,"Times New Roman",serif}
+html[lang=en] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+html[lang=en] .ar,html[lang=en] [lang=ar]{font-family:"Naskh","Noto Naskh Arabic","Geeza Pro",serif;line-height:1.9}
+html[lang=en] #langBtn{font-family:"Naskh","Noto Naskh Arabic","Geeza Pro",serif;font-size:1rem}
+html[lang=en] .brand{font-size:1.15rem}
+html[lang=en] .cv{border-radius:9px 5px 5px 9px}
+html[lang=en] .vol small{line-height:1.45}
+html[lang=en] .vol .aro{margin-top:.15rem;font-size:.9rem;color:var(--ink);opacity:.85}
+html[lang=en] .waqf .ar{display:block;font-size:1.2rem}
+html[lang=en] .waqf .wen{display:block;margin-top:.45rem;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.88rem;font-weight:400;line-height:1.5;color:#f3e6bf}
+html[lang=en] .ded .ar{display:block}
+html[lang=en] .ded .wen{display:block;margin-top:.3rem;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.95rem;font-weight:400;color:var(--ink)}
+html[lang=en] .praise .q[lang=ar]{display:block;text-align:right}
+html[lang=en] .praise .qe{display:block;margin:.3rem 0 .35rem;padding-inline-start:.65rem;border-inline-start:3px solid var(--gold2);color:var(--muted);font-size:.92rem;line-height:1.55}
+html[lang=en] .praise .qe i{display:block;font-size:.8rem;font-style:normal;font-weight:700;color:var(--gold);margin-bottom:.1rem}
+html[lang=en] .praise .recs li>a,html[lang=en] .praise .qn>a{display:inline-block;margin-top:.1rem;font-size:.9rem}
+html[lang=en] .ht[lang=ar]{text-align:right;font-size:1.05rem}
+html[lang=en] .vf input::placeholder{font-family:"Naskh","Noto Naskh Arabic",serif}
+html[lang=en] .meta .ar{font-size:1.05rem}
+html[lang=en] .waqf small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.8rem;font-weight:400;display:block;margin-top:.35rem;color:#e9dcb4}

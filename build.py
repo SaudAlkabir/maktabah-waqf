@@ -47,3 +47,29 @@ for b in books.B:
 data={'cats':[{'id':i,'t':t,'e':e} for i,t,e in books.CATS],'books':out,'updated':'2026-12-04'}
 open('docs/data.js','w').write('window.LIB='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
 print(len(out),'books;',sum(1 for o in out if o['legal']=='hosted'),'hosted;',os.path.getsize('docs/data.js'),'bytes')
+
+# ---------- English version (lazy-loaded: docs/en.js + docs/en.css) ----------
+sys.path.insert(0,'content/i18n')
+import data_en,data_en2,q_en
+WAQF_AR='وقفٌ لله تعالى عني، وعن والدي رحمه الله، ووالدتي حفظها الله، وعن جميع المسلمين'
+WAQF_EN='A waqf (endowment) for the sake of Allah the Exalted, on behalf of myself, my father, may Allah have mercy on him, my mother, may Allah preserve her, and all Muslims'
+uq=[]; seen=set()
+for b in data['books']:
+    for g in b.get('praise',[]):
+        for x in g['i']:
+            for q in (x['q'],(x.get('n') or {}).get('q')):
+                if q and q not in seen: seen.add(q); uq.append(q)
+assert len(uq)==len(q_en.Q),(len(uq),len(q_en.Q))
+EN={'waqf':WAQF_EN,'approx':'Approximate translation for clarity:',
+    'u':json.load(open('content/i18n/ui.json')),
+    'c':data_en.CATS,'a':data_en.A,'n':data_en.NOTICE,'l':data_en2.L,'e':data_en2.E,'w':data_en2.W,'s':data_en2.S,
+    'b':{k:{'t':v[0],'d':v[1]} for k,v in data_en.B.items()},
+    'q':dict(zip(uq,q_en.Q))}
+for b in data['books']:
+    assert b['id'] in EN['b'] and b['author'] in EN['a']
+    for l in b['links']: assert l['t'] in EN['l'],l['t']
+    if 'src' in b: assert b['src']['t'] in EN['l']
+STATIC=open('content/i18n/static.js').read()
+js='window.EN='+json.dumps(EN,ensure_ascii=False,separators=(',',':'))[:-1]+',"static":'+STATIC.strip()+'};\n'
+open('docs/en.js','w').write(js)
+print('en.js',os.path.getsize('docs/en.js'),'bytes')
