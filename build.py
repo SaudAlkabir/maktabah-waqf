@@ -1,5 +1,5 @@
 import json,os,subprocess,sys
-sys.path.insert(0,'content'); import books, sources
+sys.path.insert(0,'content'); import books, sources, praise
 from urllib.parse import quote
 out=[]
 for b in books.B:
@@ -23,6 +23,13 @@ for b in books.B:
             page=('https://islamhouse.com/ar/'+sid+'/') if isinstance(sid,str) else 'https://islamhouse.com/ar/books/%s/'%sid
             o.update(file=f,size=os.path.getsize(p),pages=pages,lic=sources.IHBASIS,
               src={'t':'دار الإسلام IslamHouse','u':page},orig=sources.D1+fp)
+    pr=praise.P.get(b['id'])
+    if pr:
+        g=[]
+        for ek,et in praise.ERAS:
+            it=sorted([e for e in pr if praise.era(e[1])==ek],key=lambda e:e[1])
+            if it: g.append({'e':et,'i':[{'w':e[0],'d':e[1],'q':e[2],'s':e[3],'l':e[4],'u':praise.url(e[5],e[6])} for e in it]})
+        o['praise']=g
     if b['id']=='arbaeen': o['hadith']=json.load(open('content/hadith_arbaeen.json'))
     if b['legal']=='copyright': o['notice']=books.COPY
     o['links']=links

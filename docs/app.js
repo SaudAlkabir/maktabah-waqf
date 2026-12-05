@@ -2,7 +2,7 @@
 var L=window.LIB,app=document.getElementById('app'),EMAIL='smfy.youforever@gmail.com',SITE='مكتبة الوقف',WAQF='وقفٌ لله تعالى عني، وعن والدي رحمه الله، ووالدتي حفظها الله، وعن جميع المسلمين';
 var byId={},byCat={},catById={};
 L.cats.forEach(function(c){catById[c.id]=c;byCat[c.id]=[]});
-L.books.forEach(function(b,i){b.i=i;byId[b.id]=b;byCat[b.cat].push(b);b._n=norm([b.title,b.full,b.author,b.desc,catById[b.cat].t].concat(b.recs.map(function(r){return r.who})).join(' '))});
+L.books.forEach(function(b,i){b.i=i;byId[b.id]=b;byCat[b.cat].push(b);b._n=norm([b.title,b.full,b.author,b.desc,catById[b.cat].t].concat(b.recs.map(function(r){return r.who}).concat((b.praise||[]).reduce(function(a,g){return a.concat(g.i.map(function(x){return x.w}))},[]))).join(' '))});
 var LEG={hosted:['b-hosted','متاح للقراءة هنا'],free:['b-free','رابط خارجي'],copyright:['b-copyright','محفوظ الحقوق']};
 var HOSTED=L.books.filter(function(b){return b.legal==='hosted'});
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -54,7 +54,10 @@ function book(id){var b=byId[id];if(!b)return notFound();setNav('books');title(b
  if(b.legal==='hosted'){h+='<div class="actions"><a class="btn pri" href="#/read/'+b.id+'">📖 اقرأ الآن</a><a class="btn" href="'+b.file+'" download="'+esc(b.title)+'.pdf">⬇️ تحميل PDF</a><button class="btn sec" id="off">💾 احفظه للقراءة دون اتصال</button></div><p class="small">PDF · '+ar(b.pages)+' صفحة · '+kb(b.size)+'</p>'+loaderHtml('oload','oload',true)}
  else if(b.legal==='copyright'){h+='<div class="notice">⚖️ '+esc(b.notice)+'</div>'}
  if(b.links.length){var hp=b.links.some(function(k){return k.k==='pdf'});h+='<div class="actions">'+b.links.map(function(k){var pri=k.k==='pdf'||(k.k==='official')||(k.k==='read'&&!hp&&b.legal!=='hosted');return '<a class="btn '+(pri?'pri':'sec')+'" href="'+esc(k.u)+'" target="_blank" rel="noopener">'+(k.k==='pdf'?'⬇️ ':k.k==='read'?'📖 ':'🔗 ')+esc(k.t)+'</a>'}).join('')+'</div>'}
- h+='</div></div><div class="card"><h2>🎓 من أوصى به؟</h2><ul class="recs">'+b.recs.map(function(r){return '<li><b>'+esc(r.who)+':</b> <span class="q">'+esc(r.q)+'</span><a href="'+esc(r.url)+'" target="_blank" rel="noopener">المصدر: '+esc(r.src)+' ↗</a></li>'}).join('')+'</ul><p class="small">ما بعد اسم العالم نصُّ كلامه أو خلاصته، والعبرة بالمصدر المرتبط.</p></div>';
+ var rl='<ul class="recs">'+b.recs.map(function(r){return '<li><b>'+esc(r.who)+':</b> <span class="q">'+esc(r.q)+'</span><a href="'+esc(r.url)+'" target="_blank" rel="noopener">المصدر: '+esc(r.src)+' ↗</a></li>'}).join('')+'</ul><p class="small">ما بعد اسم العالم نصُّ كلامه أو خلاصته، والعبرة بالمصدر المرتبط.</p>';
+ h+='</div></div>';
+ if(b.praise){h+='<div class="card praise"><h2>🌟 من أثنى عليه وأوصى به</h2><p class="small">أقوال أهل العلم في هذا الكتاب مرتّبة حسب زمانهم، منقولة بنصّها من كتبهم، ومع كل قول رابط صفحته في المكتبة الشاملة لتقرأه بنفسك.</p>'+b.praise.map(function(g){return '<details class="era" open><summary>'+esc(g.e)+'</summary><ul class="recs">'+g.i.map(function(x){return '<li><b>'+esc(x.w)+'</b> <span class="dy">(ت '+ar(x.d)+'هـ)</span><span class="q">«'+esc(x.q)+'»</span><a href="'+esc(x.u)+'" target="_blank" rel="noopener">المصدر: '+esc(x.s)+'، '+ar(esc(x.l))+' ↗</a></li>'}).join('')+'</ul></details>'}).join('')+'<details class="era"><summary>توصيات العلماء المعاصرين</summary>'+rl+'</details></div>'}
+ else h+='<div class="card"><h2>🎓 من أوصى به؟</h2>'+rl+'</div>';
  if(b.legal==='hosted')h+=b.orig?'<p class="small">الملف: <a href="'+esc(b.src.u)+'" target="_blank" rel="noopener">'+esc(b.src.t)+' ↗</a> — نسخة منشورة للعموم، نعرضها كما هي دون تعديل مع الإشارة إلى مصدرها.</p>':'<p class="small">الملف: <a href="'+esc(b.src.u)+'" target="_blank" rel="noopener">'+esc(b.src.t)+'</a> (من أرشيف الإنترنت). نسخة مصوّرة كما طُبعت، وقد تظهر فيها آثار الطباعة والتصوير.</p>';
  h+=hadithList(b)+dorarBox();
  h+='<div class="card"><h2>✉️ خطأ أو اقتراح؟</h2><p>إن وجدت خطأً في بيانات هذا الكتاب أو رابطًا لا يعمل فراسلنا، وجزاك الله خيرًا.</p><a class="btn sec" href="'+mail('تصحيح: '+b.title)+'">راسلنا بخصوص هذا الكتاب</a></div>';

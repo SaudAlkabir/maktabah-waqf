@@ -152,3 +152,8 @@ body.reading .bottom-nav,body.reading .foot{display:none}
 .hn{flex:none;min-width:2rem;height:2rem;border-radius:50%;background:var(--gold);color:#241800;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
 .ht{flex:1;line-height:1.6}
 .hg{flex:none;font-size:.8rem;color:var(--muted,#7a6a4a)}
+
+.praise .era{margin:.7rem 0}
+.praise .era summary{cursor:pointer;font-weight:700;color:var(--gold);padding:.35rem 0;list-style-position:inside}
+.praise .dy{color:var(--muted,#888);font-size:.85rem;margin-inline-start:.3rem}
+.praise .q{margin:.25rem 0;line-height:1.9}
