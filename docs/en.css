@@ -18,3 +18,8 @@ html[lang=en] .ht[lang=ar]{text-align:right;font-size:1.05rem}
 html[lang=en] .vf input::placeholder{font-family:"Naskh","Noto Naskh Arabic",serif}
 html[lang=en] .meta .ar{font-size:1.05rem}
 html[lang=en] .waqf small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.8rem;font-weight:400;display:block;margin-top:.35rem;color:#e9dcb4}
+
+html[lang=en] .hl li{display:flex;flex-direction:column}
+html[lang=en] .he{display:block;padding:.1rem .75rem .55rem 3.2rem;color:var(--muted);font-size:.9rem;line-height:1.55;text-align:left}
+html[lang=en] .he i{display:block;font-style:normal;font-weight:700;font-size:.78rem;color:var(--gold);margin-bottom:.12rem}
+html[lang=en] .he .hs{white-space:nowrap;font-size:.85rem}

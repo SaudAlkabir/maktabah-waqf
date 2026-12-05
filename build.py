@@ -61,6 +61,7 @@ for b in data['books']:
                 if q and q not in seen: seen.add(q); uq.append(q)
 assert len(uq)==len(q_en.Q),(len(uq),len(q_en.Q))
 EN={'waqf':WAQF_EN,'approx':'Approximate translation for clarity:',
+    'h':{'arbaeen':{int(x['n']):{'t':x['t'],'u':x['u']} for x in json.load(open('content/i18n/hadith_arbaeen_en.json'))}},
     'u':json.load(open('content/i18n/ui.json')),
     'c':data_en.CATS,'a':data_en.A,'n':data_en.NOTICE,'l':data_en2.L,'e':data_en2.E,'w':data_en2.W,'s':data_en2.S,
     'b':{k:{'t':v[0],'d':v[1]} for k,v in data_en.B.items()},
