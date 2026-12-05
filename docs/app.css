@@ -157,3 +157,4 @@ body.reading .bottom-nav,body.reading .foot{display:none}
 .praise .era summary{cursor:pointer;font-weight:700;color:var(--gold);padding:.35rem 0;list-style-position:inside}
 .praise .dy{color:var(--muted,#888);font-size:.85rem;margin-inline-start:.3rem}
 .praise .q{margin:.25rem 0;line-height:1.9}
+.praise .qn{margin:.4rem 0 .2rem;padding:.45rem .7rem;background:var(--warn);border:1px solid var(--warnb);border-radius:10px;font-size:.93rem}

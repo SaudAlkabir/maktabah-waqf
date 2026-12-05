@@ -1,12 +1,11 @@
 import json,os,subprocess,sys
-sys.path.insert(0,'content'); import books, sources, praise
+sys.path.insert(0,'content'); import books, sources, praise, praise2
 from urllib.parse import quote
 out=[]
 for b in books.B:
     o={k:b[k] for k in ('id','title','author','cat','desc','legal') if k in b}
     for k in ('full','death','note','extra'):
         if b.get(k): o[k]=b[k]
-    o['recs']=[{'who':books.R[r][0],'src':books.R[r][2],'url':books.R[r][1],'q':q} for r,q in b['recs']]
     links=[]
     for kind,label,u in b.get('links',[]):
         if u in books.R: u=books.R[u][1]
@@ -23,12 +22,22 @@ for b in books.B:
             page=('https://islamhouse.com/ar/'+sid+'/') if isinstance(sid,str) else 'https://islamhouse.com/ar/books/%s/'%sid
             o.update(file=f,size=os.path.getsize(p),pages=pages,lic=sources.IHBASIS,
               src={'t':'دار الإسلام IslamHouse','u':page},orig=sources.D1+fp)
-    pr=praise.P.get(b['id'])
-    if pr:
+    items=[]
+    for e in praise.P.get(b['id'],[]):
+        items.append({'w':e[0],'d':e[1],'q':e[2],'s':e[3],'l':e[4],'u':praise.url(e[5],e[6])})
+    for e in praise2.W.get(b['id'],[]):
+        items.append({'w':e[0],'d':e[1],'q':e[2],'s':e[3],'l':e[4],'u':e[5]})
+    for it in items:
+        qq=praise2.QUAL.get((b['id'],it['w']))
+        if qq: it['n']={'w':qq[0],'q':qq[2],'s':qq[3],'l':qq[4],'u':praise.url(qq[5],qq[6])}
+    for t,key,rk in praise2.FACT.get(b['id'],[]):
+        items.append({'w':'','d':None,'q':t,'s':'','l':'','u':books.R[rk][1],'f':1})
+    if items:
         g=[]
         for ek,et in praise.ERAS:
-            it=sorted([e for e in pr if praise.era(e[1])==ek],key=lambda e:e[1])
-            if it: g.append({'e':et,'i':[{'w':e[0],'d':e[1],'q':e[2],'s':e[3],'l':e[4],'u':praise.url(e[5],e[6])} for e in it]})
+            it=sorted([e for e in items if not e.get('f') and praise.era(e['d'])==ek],key=lambda e:(e['d'] or 9999))
+            if ek=='late': it+= [e for e in items if e.get('f')]
+            if it: g.append({'e':et,'i':it})
         o['praise']=g
     if b['id']=='arbaeen': o['hadith']=json.load(open('content/hadith_arbaeen.json'))
     if b['legal']=='copyright': o['notice']=books.COPY
