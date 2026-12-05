@@ -6,7 +6,7 @@ import re,html,hashlib,os
 bad=0;n=0;cache={}
 def web(u):
     f='research/praise/cache_'+hashlib.md5(u.encode()).hexdigest()+'.txt'
-    if os.path.exists(f): return open(f).read()
+    if os.path.exists(f) and not os.environ.get('FRESH'): return open(f).read()
     h=get(u); h=re.sub(r'<(script|style)[^>]*>.*?</\1>','',h,flags=re.S); h=re.sub(r'<br\s*/?>|</p>|</div>|</li>','\n',h)
     x=html.unescape(re.sub('<[^>]+>','',h)); open(f,'w').write(x); return x
 def sh(b,p,k):
@@ -15,7 +15,14 @@ def sh(b,p,k):
     return cache[key]
 def chk(tag,q,text,extra=''):
     global bad,n
-    ok=nmap(q)[0].strip() in nmap(text)[0]; n+=1; bad+=not ok
+    T=nmap(text)[0]; pos=0; ok=True
+    for seg in q.split('…'):
+        seg=nmap(seg)[0].strip()
+        if not seg: continue
+        i=T.find(seg,pos)
+        if i<0: ok=False; break
+        pos=i+len(seg)
+    n+=1; bad+=not ok
     print('OK ' if ok else 'BAD',tag,extra)
     return ok
 for bid,L in praise.P.items():
