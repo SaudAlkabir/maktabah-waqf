@@ -1,8 +1,9 @@
 // Generates original cover images (docs/covers/<id>.webp). Run: node tools/covers.js  (needs puppeteer-core + Chrome)
 const puppeteer=require('puppeteer-core');const fs=require('fs');const path=require('path');
 const root=path.resolve(__dirname,'..');
-const data=JSON.parse(fs.readFileSync(path.join(root,'content/covers.json'),'utf8'));
-const PAL={aqeedah:['#0d4a38','#06281f'],hadith:['#6a1f2c','#3a0f18'],tafsir:['#1d3f63','#0e2138'],fiqh:['#6b4a1d','#38250c'],seerah:['#0c5a63','#06323a'],raqaiq:['#512d66','#2b1638'],lugha:['#34495a','#1a2630']};
+const ONLY=process.env.ONLY?process.env.ONLY.split(','):null; // optional: comma-separated ids to (re)generate
+const data=JSON.parse(fs.readFileSync(path.join(root,'content/covers.json'),'utf8')).filter(k=>!ONLY||ONLY.includes(k.id));
+const PAL={aqeedah:['#0d4a38','#06281f'],hadith:['#6a1f2c','#3a0f18'],tafsir:['#1d3f63','#0e2138'],fiqh:['#6b4a1d','#38250c'],seerah:['#0c5a63','#06323a'],raqaiq:['#512d66','#2b1638'],lugha:['#34495a','#1a2630'],majami:['#4a4a1c','#25250c']};
 const star=(c)=>`<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><g fill='none' stroke='${c}' stroke-width='1.2'><rect x='16' y='16' width='40' height='40'/><rect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/><circle cx='36' cy='36' r='9'/><circle cx='0' cy='0' r='9'/><circle cx='72' cy='0' r='9'/><circle cx='0' cy='72' r='9'/><circle cx='72' cy='72' r='9'/></g></svg>`;
 const html=(b)=>{const [c1,c2]=PAL[b.cat];const pat='data:image/svg+xml;utf8,'+encodeURIComponent(star('#e3c27a'));
 return `<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>

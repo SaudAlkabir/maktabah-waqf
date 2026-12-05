@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-CATS={'aqeedah':'Creed (Aqeedah)','hadith':'Hadith and Its Sciences','tafsir':'Tafsir and Quranic Sciences','fiqh':'Fiqh and Its Principles','seerah':'The Prophet\'s Biography (Seerah)','raqaiq':'Manners and Spiritual Refinement','lugha':'The Arabic Language'}
+CATS={'aqeedah':'Creed (Aqeedah)','hadith':'Hadith and Its Sciences','tafsir':'Tafsir and Quranic Sciences','fiqh':'Fiqh and Its Principles','seerah':'The Prophet\'s Biography (Seerah)','raqaiq':'Manners and Spiritual Refinement','lugha':'The Arabic Language','majami':'Collections and Miscellanies'}
 A={
 'محمد بن عبد الوهاب':'Muhammad ibn Abd al-Wahhab',
 'ابن تيمية':'Ibn Taymiyyah',
@@ -28,6 +28,8 @@ A={
 'بكر بن عبد الله أبو زيد':'Bakr ibn Abd Allah Abu Zayd',
 'محمد بن محمد ابن آجُرُّوم':'Muhammad ibn Muhammad Ibn Ajurrum',
 'محمد بن عبد الله ابن مالك':'Muhammad ibn Abd Allah Ibn Malik',
+'محمد الأمين الشنقيطي':'Muhammad al-Amin al-Shinqiti',
+'عبد الرحمن بن يحيى المعلمي اليماني':'Abd al-Rahman ibn Yahya al-Mu\'allimi al-Yamani',
 }
 B={
 'tawhid':('Kitab al-Tawhid (The Book of Monotheism)','Short chapters on the monotheism of worship and what contradicts it. Each chapter cites verses and hadiths, then the rulings and lessons drawn from them.'),
@@ -74,3 +76,7 @@ B={
 'alfiyya':('Alfiyyat Ibn Malik (The Thousand-Line Poem of Ibn Malik)','A poem of about a thousand lines that gathers the rules of grammar and morphology, with many commentaries.'),
 }
 NOTICE={'هذا الكتاب محفوظ الحقوق لدى ناشره، لذلك لا ننشره هنا احترامًا لحقوق الحفظ. تجد أدناه الروابط الرسمية للحصول عليه.':'This book is under copyright held by its publisher, so we do not publish it here, out of respect for those rights. Below you will find the official links to obtain it.'}
+
+# Atat al-Ilm edition books (titles/descriptions kept beside the Arabic in content/atat.py)
+from atat import ROWS as _R
+for _r in _R: B[_r[0]]=(_r[8],_r[9])

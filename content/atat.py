@@ -1,0 +1,238 @@
+# -*- coding: utf-8 -*-
+# كتب طبعة «عطاءات العلم» المحققة (آثار ابن تيمية وابن القيم والشنقيطي والمعلمي).
+# الطبعة محفوظة الحقوق لناشرها؛ أُذن للمكتبة الشاملة ولصيد الفوائد بنشرها، فلا نستضيف الملفات وإنما نربط بالمصادر الرسمية.
+# التحقق 2026-12-06: كل رابط شاملة يفتح وبطاقته فيها «أهداه للشاملة: مؤسسة «عطاءات العلم»»، وكل صفحة صيد الفوائد فيها «قدمه للموقع: دار عطاءات العلم».
+SH='https://shamela.ws/book/%s'
+SA='https://saaid.org/book/open.php?book=%s'
+MU='https://shamela.ws/book/14381/%s'   # «آثار المعلمي» كاملة في الشاملة (25 مجلدًا) — رابط بداية كل مجموعة
+L_SH='قراءة أونلاين في المكتبة الشاملة'
+L_SHA='قراءة أونلاين في المكتبة الشاملة (طبعة عطاءات العلم)'
+L_SHM='قراءة أونلاين في المكتبة الشاملة (ضمن «آثار المعلمي»)'
+L_SA='تحميل PDF في صيد الفوائد (مقدَّم من دار عطاءات العلم)'
+PUB=('more','موقع الناشر: عطاءات العلم','https://ataat.com.sa/')
+
+IT,IQ,SHN,MUA='ابن تيمية','ابن قيم الجوزية','محمد الأمين الشنقيطي','عبد الرحمن بن يحيى المعلمي اليماني'
+D={IT:728,IQ:751,SHN:1393,MUA:1386}
+
+# (id, title, full, author, cat, shamela, saaid, desc_ar, title_en, desc_en)
+ROWS=[
+# ---------------- ابن تيمية ----------------
+('it_intisar','الانتصار لأهل الأثر','الانتصار لأهل الأثر المطبوع باسم «نقض المنطق»',IT,'aqeedah',303,18209,
+ 'رسالة في الانتصار لطريقة أهل الحديث والأثر في تقرير أصول الدين، ونقد طريقة المتكلمين والمناطقة. وكانت تُطبع قديمًا باسم «نقض المنطق».',
+ 'al-Intisar li-Ahl al-Athar (In Support of the People of Transmitted Reports)','A treatise defending the method of the people of hadith and transmitted reports in establishing the foundations of the religion, and critiquing the method of the theologians and logicians. It was formerly printed under the title «Naqd al-Mantiq».'),
+('it_subki','الرد على السبكي في مسألة تعليق الطلاق',None,IT,'fiqh',32384,18207,
+ 'جواب ابن تيمية عن ردّ تقي الدين السبكي عليه في مسألة تعليق الطلاق والحلف به، مع بسط أدلته وأقوال أهل العلم فيها.',
+ 'al-Radd ala al-Subki fi Mas\'alat Ta\'liq al-Talaq (Reply to al-Subki on Conditional Divorce)','Ibn Taymiyyah\'s reply to Taqi al-Din al-Subki\'s refutation of his view on conditional divorce and swearing by divorce, setting out his evidence and the views of scholars on the matter.'),
+('it_tanbih','تنبيه الرجل العاقل على تمويه الجدل الباطل',None,IT,'aqeedah',18645,18202,
+ 'نقد لطريقة الجدل التي شاعت عند بعض المتأخرين، وبيان ما فيها من المغالطات والتمويه.',
+ 'Tanbih al-Rajul al-Aqil (Alerting the Sensible Man to the Deceptions of False Disputation)','A critique of a method of disputation that spread among some later scholars, exposing its fallacies and deceptions.'),
+('it_jami','جامع المسائل',None,IT,'majami',145376,18201,
+ 'مجموعة من رسائل شيخ الإسلام وأجوبته في العقيدة والتفسير والحديث والفقه والسلوك، صدرت في تسع مجموعات.',
+ 'Jami\' al-Masa\'il (Collected Issues)','A collection of Ibn Taymiyyah\'s treatises and answers on creed, tafsir, hadith, jurisprudence, and spiritual conduct, published in nine sets.'),
+('it_misriyya','جواب الاعتراضات المصرية على الفتيا الحموية',None,IT,'aqeedah',291,18191,
+ 'أجاب فيه عن اعتراضات وردت من مصر على رسالته «الفتوى الحموية» في الأسماء والصفات.',
+ 'Jawab al-I\'tiradat al-Misriyyah ala al-Futya al-Hamawiyyah (Answering the Egyptian Objections to the Hamawiyyah Fatwa)','His answer to objections raised in Egypt against his treatise «al-Fatwa al-Hamawiyyah» on the names and attributes of Allah.'),
+('it_sharhumda','شرح عمدة الفقه',None,IT,'fiqh',151,18190,
+ 'شرح لكتاب «عمدة الفقه» لابن قدامة في الفقه الحنبلي، يذكر فيه الأدلة والخلاف. والموجود منه: الطهارة والصلاة والصيام والحج.',
+ 'Sharh Umdat al-Fiqh (Commentary on Umdat al-Fiqh)','A commentary on Ibn Qudamah\'s «Umdat al-Fiqh» in Hanbali jurisprudence, citing the evidence and the differences of opinion. The surviving parts cover purification, prayer, fasting, and Hajj.'),
+('it_shifa','شفاء العليل في اختصار إبطال التحليل',None,IT,'fiqh',294,18184,
+ 'اختصار لكتاب ابن تيمية «بيان الدليل على بطلان التحليل» في تحريم نكاح التحليل وإبطال الحيل، اختصره محمد بن علي البعلي.',
+ 'Shifa\' al-Alil fi Ikhtisar Ibtal al-Tahlil (Abridgment of the Refutation of Tahlil Marriage)','An abridgment of Ibn Taymiyyah\'s book on the prohibition of tahlil marriage and the invalidity of legal stratagems, abridged by Muhammad ibn Ali al-Ba\'li.'),
+('it_manhaj','المنهج القويم في اختصار اقتضاء الصراط المستقيم',None,IT,'aqeedah',9859,18203,
+ 'اختصار لكتاب ابن تيمية «اقتضاء الصراط المستقيم» في لزوم هدي الإسلام وما يتميز به المسلمون في عباداتهم وأعيادهم، والتحذير من البدع، اختصره محمد بن علي البعلي.',
+ 'al-Manhaj al-Qawim (Abridgment of Iqtida\' al-Sirat al-Mustaqim)','An abridgment of Ibn Taymiyyah\'s «Iqtida\' al-Sirat al-Mustaqim» on holding to the guidance of Islam and the distinct identity of Muslims in their worship and festivals, with a warning against innovations. Abridged by Muhammad ibn Ali al-Ba\'li.'),
+# ---------------- ابن القيم ----------------
+('iq_ilam','أعلام الموقعين عن رب العالمين',None,IQ,'fiqh',29911,18180,
+ 'كتاب في أصول الفتوى والاجتهاد والقياس وآداب المفتي، وفيه مباحث في الحيل وتغيّر الفتوى، وختمه بجملة كبيرة من فتاوى النبي ﷺ.',
+ 'I\'lam al-Muwaqqi\'in an Rabb al-Alamin (Informing Those Who Sign on Behalf of the Lord of the Worlds)','A book on the foundations of issuing fatwas, independent reasoning, analogy, and the etiquette of the mufti, with discussions of legal stratagems and how fatwas change. It ends with a large collection of the Prophet\'s ﷺ own rulings.'),
+('iq_talaq','إغاثة اللهفان في حكم طلاق الغضبان',None,IQ,'fiqh',19225,18179,
+ 'رسالة في حكم طلاق الغضبان، وأقسام الغضب، وما يقع به الطلاق منها، بالأدلة وأقوال العلماء.',
+ 'Ighathat al-Lahfan fi Hukm Talaq al-Ghadban (On the Divorce of One in Anger)','A treatise on the ruling on divorce pronounced in anger, the degrees of anger, and which of them make divorce take effect, with evidence and the views of scholars.'),
+('iq_ighatha','إغاثة اللهفان في مصايد الشيطان',None,IQ,'raqaiq',18612,18178,
+ 'كتاب في أمراض القلوب وعلاجها، ومكايد الشيطان التي يصيد بها الناس في العقائد والعبادات والسلوك.',
+ 'Ighathat al-Lahfan min Masayid al-Shaytan (Aiding the Distressed against the Snares of Satan)','A book on the diseases of the heart and their cure, and on the snares with which Satan entraps people in their beliefs, worship, and conduct.'),
+('iq_ijtima','اجتماع الجيوش الإسلامية','اجتماع الجيوش الإسلامية على حرب المعطلة والجهمية',IQ,'aqeedah',18632,18182,
+ 'كتاب في إثبات علوّ الله على خلقه واستوائه على عرشه، جمع فيه الأدلة من القرآن والسنة وأقوال الصحابة والتابعين والأئمة.',
+ 'Ijtima\' al-Juyush al-Islamiyyah (The Gathering of Evidence on Allah\'s Highness)','A book affirming that Allah is above His creation and has risen over His Throne, gathering the evidence from the Quran, the Sunnah, and the statements of the Companions, their Successors, and the imams.'),
+('iq_tibyan','التبيان في أيمان القرآن',None,IQ,'tafsir',18337,18177,
+ 'كتاب في الأقسام التي أقسم الله بها في القرآن، وما أقسم عليه، وما فيها من الحكم والمعاني.',
+ 'al-Tibyan fi Ayman al-Qur\'an (Explaining the Oaths of the Quran)','A book on the oaths that Allah swears in the Quran, what He swears about, and the wisdom and meanings they contain.'),
+('iq_ruh','الروح',None,IQ,'aqeedah',390,18173,
+ 'كتاب في مسائل الروح وأحوالها بعد الموت، وعذاب القبر ونعيمه، وما ينتفع به الميت من عمل الأحياء.',
+ 'Kitab al-Ruh (The Book of the Soul)','A book on questions about the soul and its states after death, the punishment and bliss of the grave, and which deeds of the living benefit the dead.'),
+('iq_salah','الصلاة',None,IQ,'fiqh',253,18172,
+ 'كتاب في حكم تارك الصلاة، وفي منزلة الصلاة وأسرارها.',
+ 'Kitab al-Salah (The Book of Prayer)','A book on the ruling on one who abandons prayer, and on the status and inner meanings of prayer.'),
+('iq_sawaiq','الصواعق المرسلة على الجهمية والمعطلة',None,IQ,'aqeedah',184,18171,
+ 'كتاب في الرد على من عطّل صفات الله أو تأوّلها، بيّن فيه أنواع التأويل الباطل وأصوله، وأجاب عن شبهات المعطلة.',
+ 'al-Sawa\'iq al-Mursalah (The Thunderbolts Sent against the Jahmiyyah and the Deniers of Attributes)','A book refuting those who deny or reinterpret the attributes of Allah. It explains the kinds and foundations of false interpretation and answers the doubts of those who deny the attributes.'),
+('iq_fawaid','الفوائد',None,IQ,'raqaiq',212,18168,
+ 'فوائد ومواعظ وخواطر متفرقة في التفسير والسلوك وأحوال القلوب.',
+ 'al-Fawa\'id (Benefits)','Assorted benefits, admonitions, and reflections on tafsir, spiritual conduct, and the states of the heart.'),
+('iq_sama','الكلام على مسألة السماع',None,IQ,'fiqh',18318,18167,
+ 'جواب في حكم السماع الذي يتخذه بعض المتصوفة قربة، يبيّن فيه حكمه ويناقش أدلة من أجازه.',
+ 'al-Kalam ala Mas\'alat al-Sama\' (On the Question of Devotional Listening)','An answer on the ruling on the devotional listening (sama\') that some Sufis take as an act of worship, explaining its ruling and discussing the arguments of those who permitted it.'),
+('iq_manar','المنار المنيف في الصحيح والضعيف',None,IQ,'hadith',9388,18166,
+ 'كتاب في قواعد يُعرف بها الحديث الموضوع من غير نظر في إسناده، مع أمثلة كثيرة من الأحاديث الموضوعة.',
+ 'al-Manar al-Munif fi al-Sahih wa al-Da\'if (The Lofty Lighthouse on Authentic and Weak Hadith)','A book of criteria by which a fabricated hadith can be recognized without examining its chain, with many examples of fabricated hadiths.'),
+('iq_badai','بدائع الفوائد',None,IQ,'majami',145410,18164,
+ 'فوائد متنوعة في التفسير والحديث والفقه والأصول واللغة والنحو، جمعها ابن القيم دون ترتيب على الأبواب.',
+ 'Bada\'i\' al-Fawa\'id (Wondrous Benefits)','Varied benefits in tafsir, hadith, jurisprudence, its principles, language, and grammar, gathered by Ibn al-Qayyim without arrangement by chapters.'),
+('iq_tuhfa','تحفة المودود بأحكام المولود',None,IQ,'fiqh',229,18163,
+ 'كتاب في أحكام المولود: العقيقة والتسمية والأذان في أذنه والختان، وأطوار خلق الإنسان.',
+ 'Tuhfat al-Mawdud bi-Ahkam al-Mawlud (A Gift to the Beloved on the Rulings of the Newborn)','A book on the rulings concerning the newborn: the aqiqah, naming, the call to prayer in the ear, and circumcision, as well as the stages of human creation.'),
+('iq_tahdhib','تهذيب سنن أبي داود','تهذيب سنن أبي داود وإيضاح علله ومشكلاته',IQ,'hadith',201,18162,
+ 'تعليقات على «مختصر سنن أبي داود» للمنذري، يبيّن فيها علل بعض الأحاديث، ويحل مشكلاتها، ويذكر فقهها.',
+ 'Tahdhib Sunan Abi Dawud (Refinement of Sunan Abi Dawud)','Notes on al-Mundhiri\'s abridgment of Sunan Abi Dawud, explaining the hidden defects of some hadiths, resolving their difficulties, and discussing their jurisprudence.'),
+('iq_jala','جلاء الأفهام','جلاء الأفهام في فضل الصلاة والسلام على خير الأنام صلى الله عليه وسلم',IQ,'raqaiq',18124,18161,
+ 'كتاب في فضل الصلاة والسلام على النبي ﷺ، ومعناها، والأحاديث الواردة فيها، والمواطن التي تُشرع فيها.',
+ 'Jala\' al-Afham (Clarifying Understandings on Sending Blessings upon the Prophet ﷺ)','A book on the virtue of sending blessings and peace upon the Prophet ﷺ, its meaning, the hadiths reported about it, and the occasions on which it is prescribed.'),
+('iq_rawda','روضة المحبين ونزهة المشتاقين',None,IQ,'raqaiq',417,18157,
+ 'كتاب في المحبة وأقسامها وأحكامها، والعشق وأسبابه وعلاجه، وأعلى المحبة وهي محبة الله.',
+ 'Rawdat al-Muhibbin (The Garden of Lovers)','A book on love, its kinds and rulings, on passionate love, its causes and cure, and on the highest love, the love of Allah.'),
+('iq_shifa','شفاء العليل في مسائل القضاء والقدر والحكمة والتعليل',None,IQ,'aqeedah',205,18155,
+ 'كتاب في مسائل القضاء والقدر، والحكمة والتعليل في أفعال الله، على طريقة أهل السنة.',
+ 'Shifa\' al-Alil (Healing the Sick on Divine Decree, Wisdom, and Causation)','A book on questions of divine decree and on the wisdom and purposes behind the acts of Allah, following the way of Ahl al-Sunnah.'),
+('iq_tariq','طريق الهجرتين وباب السعادتين',None,IQ,'raqaiq',251,18154,
+ 'كتاب في الهجرة إلى الله بالتوحيد والإخلاص، وإلى رسوله ﷺ بالمتابعة، وفي مقامات السالكين وطبقات الناس في الآخرة.',
+ 'Tariq al-Hijratayn (The Path of the Two Migrations)','A book on migrating to Allah through monotheism and sincerity and to His Messenger ﷺ through following him, and on the stations of the travelers and the ranks of people in the Hereafter.'),
+('iq_udda','عدة الصابرين وذخيرة الشاكرين',None,IQ,'raqaiq',252,18153,
+ 'كتاب في الصبر والشكر: حقيقتهما وأقسامهما وفضلهما، والمفاضلة بين الغني الشاكر والفقير الصابر.',
+ 'Uddat al-Sabirin (Provisions of the Patient and Treasure of the Grateful)','A book on patience and gratitude: their reality, kinds, and virtue, and a comparison between the grateful rich and the patient poor.'),
+('iq_tabukiyya','الرسالة التبوكية','الرسالة التبوكية زاد المهاجر إلى ربه',IQ,'raqaiq',14211,18174,
+ 'رسالة كتبها ابن القيم في سفره إلى تبوك، في التعاون على البر والتقوى، والهجرة إلى الله ورسوله ﷺ.',
+ 'al-Risalah al-Tabukiyyah (The Tabuk Epistle)','A treatise Ibn al-Qayyim wrote on his journey to Tabuk, on cooperating in righteousness and piety and on migrating to Allah and His Messenger ﷺ.'),
+('iq_risala','رسالة ابن القيم إلى أحد إخوانه',None,IQ,'raqaiq',11797,18159,
+ 'رسالة في الوعظ والنصيحة كتبها ابن القيم إلى أحد إخوانه.',
+ 'Ibn al-Qayyim\'s Letter to One of His Brothers','A letter of admonition and advice that Ibn al-Qayyim wrote to one of his brothers in faith.'),
+('iq_rafyadayn','رفع اليدين في الصلاة',None,IQ,'fiqh',257,18158,
+ 'رسالة في مشروعية رفع اليدين في الصلاة عند الركوع والرفع منه، بالأحاديث والآثار ومناقشة المخالفين.',
+ 'Raf\' al-Yadayn fi al-Salah (Raising the Hands in Prayer)','A treatise on raising the hands in prayer when bowing and rising from it, with the hadiths and reports and a discussion of the opposing view.'),
+('iq_hamd','فتيا في صيغة الحمد','فتيا في صيغة الحمد «الحمد لله حمدا يوافي نعمه ويكافئ مزيده»',IQ,'raqaiq',18152,18152,
+ 'جواب عن سؤال في صيغة الحمد المشهورة «الحمد لله حمدًا يوافي نعمه ويكافئ مزيده»، وهل هي أفضل صيغ الحمد.',
+ 'Futya fi Sighat al-Hamd (A Fatwa on a Formula of Praise)','An answer to a question about the well-known formula of praise «al-hamdu lillahi hamdan yuwafi ni\'amahu wa yukafi\' mazidah», and whether it is the best formula of praise.'),
+('iq_miftah','مفتاح دار السعادة ومنشور ولاية العلم والإرادة',None,IQ,'raqaiq',145411,18150,
+ 'كتاب في فضل العلم وأهله، وفي آيات الله في خلق الإنسان والكون الدالة على حكمته، مع الرد على التطيّر والتنجيم.',
+ 'Miftah Dar al-Sa\'adah (The Key to the Abode of Happiness)','A book on the virtue of knowledge and its people, and on the signs of Allah in the creation of man and the universe that point to His wisdom, with a refutation of superstitious omens and astrology.'),
+('iq_kafiya','الكافية الشافية','الكافية الشافية في الانتصار للفرقة الناجية',IQ,'aqeedah',16422,18149,
+ 'قصيدة طويلة على قافية النون في عقيدة أهل السنة في الأسماء والصفات وغيرها، مع الرد على المخالفين، وتُعرف بالنونية.',
+ 'al-Kafiyah al-Shafiyah (al-Nuniyyah)','A long poem rhyming in the letter nun on the creed of Ahl al-Sunnah regarding the names and attributes of Allah and other matters, refuting opposing views. It is known as al-Nuniyyah.'),
+# ---------------- الشنقيطي ----------------
+('sh_adwa','أضواء البيان في إيضاح القرآن بالقرآن',None,SHN,'tafsir',20766,18146,
+ 'تفسير يقوم على بيان القرآن بالقرآن، مع بسط كثير من مسائل الأحكام والأصول واللغة. وتوفي المؤلف قبل أن يتمّه.',
+ 'Adwa\' al-Bayan (Lights of Clarification: Explaining the Quran by the Quran)','A tafsir built on explaining the Quran by the Quran, with extensive discussion of rulings, legal principles, and language. The author passed away before completing it.'),
+('sh_dafi','دفع إيهام الاضطراب عن آيات الكتاب',None,SHN,'tafsir',281,18144,
+ 'كتاب في الجمع بين الآيات التي قد يُتوهّم أن بينها تعارضًا، مرتب على سور القرآن.',
+ 'Daf\' Iham al-Idtirab an Ayat al-Kitab (Removing the Illusion of Contradiction from the Verses of the Book)','A book reconciling verses that may appear to contradict one another, arranged by the surahs of the Quran.'),
+('sh_adhb','العذب النمير من مجالس الشنقيطي في التفسير',None,SHN,'tafsir',96296,18145,
+ 'دروس في التفسير ألقاها المؤلف، فُرّغت ونُشرت، في سور البقرة والأنعام والأعراف والأنفال والتوبة.',
+ 'al-Adhb al-Namir (The Sweet Spring: al-Shinqiti\'s Tafsir Sessions)','Tafsir lessons given by the author, transcribed and published, covering Surat al-Baqarah, al-An\'am, al-A\'raf, al-Anfal, and al-Tawbah.'),
+('sh_majaz','منع جواز المجاز في المنزل للتعبد والإعجاز',None,SHN,'tafsir',22895,18143,
+ 'رسالة في منع القول بالمجاز في القرآن، وبيان أثر القول به في تأويل الصفات.',
+ 'Man\' Jawaz al-Majaz (Rejecting Figurative Usage in the Revealed Quran)','A treatise rejecting the claim of figurative usage (majaz) in the Quran, explaining how that claim was used to reinterpret the attributes of Allah.'),
+('sh_nasikh','بيان الناسخ والمنسوخ من آي الذكر الحكيم',None,SHN,'tafsir',20770,None,
+ 'محاضرة قصيرة في النسخ في القرآن: معناه وأقسامه، مع أمثلة.',
+ 'Bayan al-Nasikh wa al-Mansukh (Abrogating and Abrogated Verses)','A short lecture on abrogation in the Quran: its meaning and kinds, with examples.'),
+('sh_sifat','منهج ودراسات لآيات الأسماء والصفات',None,SHN,'aqeedah',20772,None,
+ 'محاضرة في منهج السلف في آيات الأسماء والصفات: تنزيه الله عن مشابهة خلقه، والإيمان بما وصف به نفسه، وقطع الطمع عن إدراك الكيفية.',
+ 'Manhaj wa Dirasat li-Ayat al-Asma\' wa al-Sifat (Method and Studies of the Verses of the Names and Attributes)','A lecture on the method of the early Muslims regarding the verses of the names and attributes: declaring Allah free of any likeness to His creation, believing in how He has described Himself, and giving up any hope of grasping the how.'),
+('sh_masalih','المصالح المرسلة',None,SHN,'fiqh',20769,None,
+ 'محاضرة في المصالح المرسلة: معناها وضوابط العمل بها عند العلماء.',
+ 'al-Masalih al-Mursalah (Unrestricted Public Interests)','A lecture on unrestricted public interests (al-masalih al-mursalah): their meaning and the conditions scholars set for acting on them.'),
+('sh_mudhakkira','مذكرة أصول الفقه على روضة الناظر',None,SHN,'fiqh',282,18141,
+ 'شرح لكتاب «روضة الناظر» لابن قدامة في أصول الفقه، كتبه المؤلف لطلابه في الجامعة الإسلامية بالمدينة المنورة.',
+ 'Mudhakkirat Usul al-Fiqh ala Rawdat al-Nazir (Notes on the Principles of Fiqh)','An explanation of Ibn Qudamah\'s «Rawdat al-Nazir» on the principles of jurisprudence, written by the author for his students at the Islamic University of Madinah.'),
+('sh_nathr','نثر الورود','شرح مراقي السعود المسمى «نثر الورود»',SHN,'fiqh',283,18142,
+ 'شرح لمنظومة «مراقي السعود» في أصول الفقه على المذهب المالكي.',
+ 'Nathr al-Wurud (Commentary on Maraqi al-Su\'ud)','A commentary on the poem «Maraqi al-Su\'ud» on the principles of jurisprudence according to the Maliki school.'),
+('sh_adab','آداب البحث والمناظرة',None,SHN,'majami',266,18140,
+ 'كتاب في آداب البحث والمناظرة وقواعدها، تسبقه مقدمة في المنطق.',
+ 'Adab al-Bahth wa al-Munazarah (The Etiquette of Research and Debate)','A book on the etiquette and rules of research and debate, preceded by an introduction to logic.'),
+('sh_fatawa','الفتاوى',None,SHN,'fiqh',287,18137,
+ 'مجموعة من فتاوى المؤلف، منها: صحة الصلاة في الطائرة، وحكم السعي فوق سقف المسعى.',
+ 'al-Fatawa (Fatwas)','A collection of the author\'s fatwas, including the validity of prayer on an airplane and the ruling on performing sa\'y on the upper level of the Mas\'a.'),
+('sh_hajj','رحلة الحج إلى بيت الله الحرام',None,SHN,'majami',292,18139,
+ 'وصف لرحلته من بلاده شنقيط إلى الحج، وما دار فيها من مسائل ومذاكرات علمية في التفسير والفقه والأصول والمنطق واللغة.',
+ 'Rihlat al-Hajj ila Bayt Allah al-Haram (The Journey of Hajj to the Sacred House of Allah)','An account of his journey from his homeland, Shinqit, to Hajj, and of the scholarly questions and discussions in tafsir, jurisprudence, its principles, logic, and language that took place along the way.'),
+('sh_ifriqiya','الرحلة إلى إفريقيا',None,SHN,'majami',20555,18138,
+ 'محاضرات وكلمات ألقاها المؤلف في رحلة دعوية إلى عدد من بلدان إفريقيا، مع أجوبته عن أسئلة وُجّهت إليه.',
+ 'al-Rihlah ila Ifriqiya (The Journey to Africa)','Lectures and talks the author gave on a journey of da\'wah to several African countries, with his answers to questions put to him.'),
+# ---------------- المعلمي ----------------
+('mu_ishtibah','رفع الاشتباه عن معنى العبادة والإله',None,MUA,'aqeedah',326,18134,
+ 'كتاب في تحقيق معنى العبادة ومعنى الإله، وبيان ما يكون عبادة وشركًا وما لا يكون.',
+ 'Raf\' al-Ishtibah an Ma\'na al-Ibadah wa al-Ilah (Removing Confusion about the Meaning of Worship and Deity)','A book clarifying the meaning of worship and of deity, and what does and does not constitute worship and associating partners with Allah.'),
+('mu_tahqiq','تحقيق الكلام في المسائل الثلاث',None,MUA,'aqeedah',328,18133,
+ 'رسالة في ثلاث مسائل: الاجتهاد والتقليد، والسنة والبدعة، والعقيدة.',
+ 'Tahqiq al-Kalam fi al-Masa\'il al-Thalath (Examining Three Issues)','A treatise on three issues: independent reasoning and following a school, Sunnah and innovation, and creed.'),
+('mu_aqeedah','مجموعة رسائل العقيدة',None,MUA,'aqeedah',MU%2450,18131,
+ 'رسائل قصيرة للمؤلف في العقيدة، منها: حقيقة البدعة، وحقيقة التأويل، والشفاعة، والتفضيل بين الخلفاء الأربعة.',
+ 'Collected Treatises on Creed','Short treatises by the author on creed, including the reality of innovation, the reality of interpretation (ta\'wil), intercession, and the ranking of the four caliphs.'),
+('mu_tafsir','مجموعة رسائل التفسير',None,MUA,'tafsir',MU%2810,18130,
+ 'رسائل في تفسير آيات وسور، منها: تفسير البسملة وسورة الفاتحة وأول البقرة، ومسائل في إعراب بعض الآيات وارتباطها.',
+ 'Collected Treatises on Tafsir','Treatises explaining verses and surahs, including the Basmalah, Surat al-Fatihah, and the opening of al-Baqarah, with questions on the grammar and connection of certain verses.'),
+('mu_fil','التعقيب على تفسير سورة الفيل للفراهي',None,MUA,'tafsir',335,18129,
+ 'تعقّب فيه المؤلف تفسير عبد الحميد الفراهي لسورة الفيل، وانتصر للتفسير المأثور لقصة أصحاب الفيل.',
+ 'al-Ta\'qib ala Tafsir Surat al-Fil lil-Farahi (A Critique of al-Farahi\'s Tafsir of Surat al-Fil)','A critique of Abd al-Hamid al-Farahi\'s tafsir of Surat al-Fil, upholding the transmitted explanation of the story of the People of the Elephant.'),
+('mu_taliah','طليعة التنكيل','طليعة التنكيل وتعزيز الطليعة وشكر الترحيب',MUA,'hadith',336,18128,
+ 'رسالة قدّمها المؤلف بين يدي «التنكيل»، بيّن فيها نماذج من أخطاء الكوثري في «تأنيب الخطيب»، وألحق بها «تعزيز الطليعة» و«شكر الترحيب».',
+ 'Tali\'at al-Tankil (Vanguard of al-Tankil)','A treatise the author issued ahead of «al-Tankil», showing examples of al-Kawthari\'s errors in «Ta\'nib al-Khatib», followed by «Ta\'ziz al-Tali\'ah» and «Shukr al-Tarhib».'),
+('mu_tankil','التنكيل بما في تأنيب الكوثري من الأباطيل',None,MUA,'hadith',337,(18127,18126),
+ 'كتاب في الرد على محمد زاهد الكوثري في كتابه «تأنيب الخطيب»، دافع فيه عن أئمة الحديث ورواته، وفيه قواعد في الجرح والتعديل ومباحث في العقيدة والفقه.',
+ 'al-Tankil (Exposing the Falsehoods in al-Kawthari\'s Ta\'nib)','A refutation of Muhammad Zahid al-Kawthari\'s book «Ta\'nib al-Khatib», defending the imams and narrators of hadith, with principles of narrator criticism and discussions of creed and jurisprudence.'),
+('mu_anwar','الأنوار الكاشفة','الأنوار الكاشفة لما في كتاب «أضواء على السنة» من الزلل والتضليل والمجازفة',MUA,'hadith',339,18125,
+ 'ردّ على كتاب «أضواء على السنة المحمدية» لمحمود أبو رية، دافع فيه عن السنة وعن الصحابة ورواة الحديث كأبي هريرة رضي الله عنه.',
+ 'al-Anwar al-Kashifah (The Revealing Lights)','A refutation of Mahmud Abu Rayyah\'s book «Adwa\' ala al-Sunnah al-Muhammadiyyah», defending the Sunnah, the Companions, and the narrators of hadith such as Abu Hurayrah, may Allah be pleased with him.'),
+('mu_wuhdan','الوحدان',None,MUA,'hadith',340,18124,
+ 'جمع فيه المؤلف تراجم الرواة الذين لم يروِ عن كل واحد منهم إلا راوٍ واحد (الوحدان)، مرتبين على حروف المعجم.',
+ 'al-Wuhdan (Narrators with a Single Transmitter)','The author gathers the biographies of narrators from whom only one person narrated (al-wuhdan), arranged alphabetically.'),
+('mu_tarajim','تراجم منتخبة من «التهذيب» و «الميزان»','تراجم منتخبة من «التهذيب» و «الميزان» والتعليق عليها',MUA,'hadith',341,18123,
+ 'تراجم لعدد من الرواة انتخبها المؤلف من «تهذيب التهذيب» و«ميزان الاعتدال»، وعلّق عليها.',
+ 'Selected Biographies from «al-Tahdhib» and «al-Mizan»','Biographies of a number of narrators selected by the author from «Tahdhib al-Tahdhib» and «Mizan al-I\'tidal», with his comments.'),
+('mu_hadith','مجموعة الرسائل الحديثية',None,MUA,'hadith',MU%6248,18122,
+ 'رسائل في علوم الحديث والجرح والتعديل، منها: الاستبصار في نقد الأخبار، وأحكام الحديث الضعيف، وتنزيه الإمام الشافعي عن مطاعن الكوثري.',
+ 'Collected Treatises on Hadith','Treatises on the sciences of hadith and narrator criticism, including «al-Istibsar fi Naqd al-Akhbar», «Ahkam al-Hadith al-Da\'if», and «Tanzih al-Imam al-Shafi\'i».'),
+('mu_fiqh','مجموعة رسائل الفقه',None,MUA,'fiqh',MU%6704,(18121,18120),
+ 'رسائل وأبحاث فقهية في العبادات والمعاملات والأحوال الشخصية، منها: قيام رمضان، وجواب الاستفتاء عن حقيقة الربا، ورسالة في المواريث.',
+ 'Collected Treatises on Jurisprudence','Treatises and studies in jurisprudence on worship, transactions, and family law, including Qiyam Ramadan, an answer on the reality of usury, and a treatise on inheritance.'),
+('mu_usul','مجموعة رسائل أصول الفقه',None,MUA,'fiqh',MU%8227,18119,
+ 'رسائل في أصول الفقه، منها: رسالة في الكلام على أحكام خبر الواحد وشرائطه، ورسالة في التعصب المذهبي.',
+ 'Collected Treatises on the Principles of Jurisprudence','Treatises on the principles of jurisprudence, including one on the rulings and conditions of the solitary report (khabar al-wahid) and one on partisanship to a school.'),
+('mu_nahw','مجموعة رسائل النحو واللغة',None,MUA,'lugha',MU%8572,18118,
+ 'رسائل ومنظومات في النحو والصرف والعروض واللغة، منها: نظم قواعد الإعراب الصغرى، ومختصر متن الكافي في العروض والقوافي.',
+ 'Collected Treatises on Grammar and Language','Treatises and poems on grammar, morphology, prosody, and language, including a versification of «Qawa\'id al-I\'rab al-Sughra» and an abridgment of «al-Kafi» on prosody and rhyme.'),
+('mu_shawahid','معجم الشواهد الشعرية',None,MUA,'lugha',351,18117,
+ 'معجم رتّب فيه المؤلف أبياتًا من الشواهد الشعرية على حروف القافية.',
+ 'Mu\'jam al-Shawahid al-Shi\'riyyah (Dictionary of Poetic Citations)','A dictionary in which the author arranged lines of poetry cited as evidence according to their rhyme letters.'),
+('mu_tashih','مجموعة رسائل في التحقيق وتصحيح النصوص',None,MUA,'majami',MU%9724,18115,
+ 'رسائل في أصول تحقيق المخطوطات وتصحيح الكتب، مع تنبيهات على طبعات بعض الكتب.',
+ 'Collected Treatises on Editing and Correcting Texts','Treatises on the principles of editing manuscripts and correcting books, with notes on the printed editions of some works.'),
+('mu_fawaid','فوائد المجاميع',None,MUA,'majami',MU%9970,18114,
+ 'فوائد علمية قيّدها المؤلف في مجاميعه، في العقيدة والتفسير والحديث والفقه والأصول واللغة.',
+ 'Fawa\'id al-Majami\' (Benefits from the Notebooks)','Scholarly benefits the author recorded in his notebooks, on creed, tafsir, hadith, jurisprudence, its principles, and language.'),
+('mu_muqaddimat','المقدمات وما إليها',None,MUA,'majami',MU%10452,18113,
+ 'مقدمات كتبها المؤلف لكتب التراث التي حققها ونشرها، وما يلحق بها.',
+ 'al-Muqaddimat wa ma Ilayha (Introductions and Related Writings)','Introductions the author wrote to the classical works he edited and published, together with related writings.'),
+]
+
+# كتب موجودة في المكتبة من قبل: نضيف لها روابط طبعة عطاءات العلم فقط (دون تغيير بقية البيانات)
+MERGE={'hadi':(13652,18160),'wabil':(18128,18165),'jawab':(98093,18175),'madarij':(199,18151),'zadmaad':(197,18156)}
+
+EN_T={}  # id -> (title_en, desc_en)
+def rows():
+    out=[]
+    for (i,t,full,a,cat,sh,sa,d,te,de) in ROWS:
+        links=[]
+        if isinstance(sh,int): links.append(('read',L_SH,SH%sh))
+        else: links.append(('read',L_SHM,sh))
+        if isinstance(sa,tuple):
+            lab=['الجزء الأول','الجزء الثاني'] if i=='mu_tankil' else ['المجلد الأول والثاني','المجلد الثالث']
+            for s,l in zip(sa,lab): links.append(('pdf','تحميل PDF ('+l+') في صيد الفوائد (مقدَّم من دار عطاءات العلم)',SA%s))
+        elif sa: links.append(('pdf',L_SA,SA%sa))
+        links.append(PUB)
+        b=dict(id=i,title=t,author=a,death=D[a],cat=cat,desc=d,legal='copyright',links=links,atat=1)
+        if full: b['full']=full
+        out.append(b); EN_T[i]=(te,de)
+    return out
+def merge_links(i):
+    sh,sa=MERGE[i]
+    return [('read',L_SHA,SH%sh),('pdf',L_SA,SA%sa)]

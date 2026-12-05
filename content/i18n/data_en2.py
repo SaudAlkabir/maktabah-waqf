@@ -1,5 +1,14 @@
 # -*- coding: utf-8 -*-
 L={
+'قراءة أونلاين في المكتبة الشاملة (طبعة عطاءات العلم)':'Read online at al-Maktaba al-Shamila (Atat al-Ilm edition)',
+'قراءة أونلاين في المكتبة الشاملة (ضمن «آثار المعلمي»)':'Read online at al-Maktaba al-Shamila (within «Athar al-Mu\'allimi»)',
+'تحميل PDF في صيد الفوائد (مقدَّم من دار عطاءات العلم)':'Download the PDF at Saaid al-Fawaid (provided by Dar Atat al-Ilm)',
+'تحميل PDF (الجزء الأول) في صيد الفوائد (مقدَّم من دار عطاءات العلم)':'Download the PDF (Part 1) at Saaid al-Fawaid (provided by Dar Atat al-Ilm)',
+'تحميل PDF (الجزء الثاني) في صيد الفوائد (مقدَّم من دار عطاءات العلم)':'Download the PDF (Part 2) at Saaid al-Fawaid (provided by Dar Atat al-Ilm)',
+'تحميل PDF (المجلد الأول والثاني) في صيد الفوائد (مقدَّم من دار عطاءات العلم)':'Download the PDF (Volumes 1 and 2) at Saaid al-Fawaid (provided by Dar Atat al-Ilm)',
+'تحميل PDF (المجلد الثالث) في صيد الفوائد (مقدَّم من دار عطاءات العلم)':'Download the PDF (Volume 3) at Saaid al-Fawaid (provided by Dar Atat al-Ilm)',
+'موقع الناشر: عطاءات العلم':'Publisher\'s website: Atat al-Ilm',
+
 'قراءة أونلاين وتنزيل في دار الإسلام (IslamHouse)':'Read online and download at IslamHouse',
 'دار الإسلام IslamHouse':'IslamHouse',
 'قراءة أونلاين في تراث (ضمن مجموع الأصول الثلاثة والقواعد الأربع)':'Read online at Turath (within the collection of the Three Principles and the Four Principles)',
