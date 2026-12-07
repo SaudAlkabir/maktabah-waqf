@@ -1,7 +1,7 @@
 const V='maktabah-v12',BOOKS='maktabah-books-v2',RT='maktabah-rt-v1';
 const SHELL=['./','index.html','app.css?v=9','app.js?v=11','data.js?v=12','icon.svg','manifest.webmanifest','fonts/naskh.woff2','vendor/pdfjs/pdf.min.mjs','vendor/pdfjs/pdf.worker.min.mjs'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![V,BOOKS,RT].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^maktabah-v\d+$/.test(k)&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==self.location.origin)return;
  // books: only cached when the reader explicitly saves them; cache-first
  if(/\/books\/[^/]+\.pdf$/.test(u.pathname)){e.respondWith(caches.open(BOOKS).then(c=>c.match(r.url).then(m=>m||fetch(r))));return}
