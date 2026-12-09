@@ -158,3 +158,69 @@ body.reading .bottom-nav,body.reading .foot{display:none}
 .praise .dy{color:var(--muted,#888);font-size:.85rem;margin-inline-start:.3rem}
 .praise .q{margin:.25rem 0;line-height:1.9}
 .praise .qn{margin:.4rem 0 .2rem;padding:.45rem .7rem;background:var(--warn);border:1px solid var(--warnb);border-radius:10px;font-size:.93rem}
+
+
+/* Waqf Library | editorial presentation, no behavioral overrides */
+:root{--paper:#f3eee2;--paper-line:#d8cdb6;--moss:#132821;--moss-2:#273b30;--brass:#e6c791;--hero-ink:#fff3d8;--hero-muted:#ebdfc7;--reading-surface:#fffaf0}
+[data-theme=dark]{--paper:#131b17;--paper-line:#39483d;--reading-surface:#1a231f}
+.top{min-height:62px;padding:.39rem clamp(.65rem,3vw,1.5rem);border-bottom:1px solid #a88551;background:#112720;box-shadow:none;gap:.3rem}
+.brand{font-size:clamp(1rem,5vw,1.25rem);gap:.37rem;line-height:1.3;min-width:0}
+.brand img{flex:none;width:30px;height:30px;border-radius:7px}
+.top-actions{gap:.12rem;flex:none;align-items:center}
+.top .icon-btn{width:38px;height:42px;border:0;background:transparent;border-radius:6px;color:#f7ecd4}
+.top .icon-btn:hover,.top .icon-btn:focus-visible{background:#ffffff16}
+.top .icon-btn svg,.bottom-nav svg{width:19px;height:19px}
+.top #langBtn{display:grid;place-items:center;padding-inline:.4rem!important;color:#e3c99c}
+.drawer{top:62px;border-radius:10px}
+main, .foot{max-width:1120px}
+body{background:var(--paper)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.bottom-nav{box-shadow:0 -3px 16px #101b1615;border-top:1px solid var(--line)}
+.bottom-nav a{min-height:54px;padding:.35rem .1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.13rem}
+.bottom-nav a span{line-height:0}
+.bottom-nav a.on svg{stroke-width:2.25}
+body.waqf-home main{max-width:1140px;padding-top:0}
+.waqf-home .hero{margin-inline:-.9rem;background:radial-gradient(ellipse at 35% 96%,#354034 0%,transparent 46%),linear-gradient(151deg,var(--moss),#12211a 58%,#25362a);border:none;border-radius:0;box-shadow:none;color:var(--hero-ink);isolation:isolate;padding:2.3rem clamp(1rem,6vw,3rem) 1.5rem;display:grid;grid-template-areas:"copy" "art" "waqf" "stats";text-align:center;align-items:center;justify-items:center}
+.waqf-home .hero:before{background:repeating-linear-gradient(129deg,transparent 0 8px,#e4b86b11 9px,transparent 10px);opacity:.17;pointer-events:none;z-index:-1}
+.waqf-home .hero-copy{grid-area:copy;width:min(100%,33rem);z-index:1}
+.waqf-home .hero-kicker{display:flex;gap:.55rem;justify-content:center;align-items:center;color:var(--brass);font-size:.83rem;letter-spacing:.02em;margin:0 auto .4rem;font-weight:700}
+.waqf-home .hero-kicker:before,.waqf-home .hero-kicker:after{content:"";width:21px;height:1px;background:currentColor;opacity:.53}
+.waqf-home .hero h1{color:var(--hero-ink);font-size:clamp(2.65rem,9vw,4.75rem);line-height:1.17;letter-spacing:-.035em;text-shadow:none;margin:0}
+.waqf-home .hero .tag{max-width:28rem;margin:.45rem auto 1rem;color:var(--hero-muted);opacity:1;line-height:1.56}
+.waqf-home .hero .search{max-width:29rem;background:#fff7e9;border-radius:8px;padding:4px;gap:4px;min-height:49px;box-shadow:0 8px 22px #08180d55}
+.waqf-home .hero .search input{background:transparent;color:#1b2c23;border-radius:5px;padding:.25rem .55rem;font-size:.95rem}
+.waqf-home .hero .search input::placeholder{color:#5a665b;opacity:1}
+.waqf-home .hero .search button{border-radius:5px;background:var(--brass);color:#14271d;padding:.35rem .7rem;box-shadow:none;min-width:58px;transform:none}
+.waqf-home .library-art{grid-area:art;display:block;max-width:100%;width:min(100%,24rem);height:auto;margin:-.4rem auto -.8rem;pointer-events:none}
+.waqf-home .waqf{grid-area:waqf;background:none;border:0;border-top:1px solid #dbbe8445;border-radius:0;color:#f2deb1;font-weight:400;max-width:34rem;width:100%;margin:.05rem auto 0;padding:.7rem .15rem .5rem;font-size:.98rem;line-height:1.55}
+.waqf-home .waqf .orn{display:none}
+.waqf-home .waqf small{color:#ebddc0;margin:.26rem auto 0;font-size:.79rem}
+.waqf-home .waqf .wen{font-size:.79rem;color:#ebdfc7}
+.waqf-home .stats{grid-area:stats;justify-content:center;margin:.46rem 0 0;line-height:1.25;gap:.25rem;font-size:clamp(.66rem,2.68vw,.84rem);width:100%;flex-wrap:nowrap}
+.waqf-home .stats span{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;max-width:9rem;padding:.3rem .07rem;border:0;border-inline-end:1px solid #dbbe8445;border-radius:0;background:none;color:var(--brass)}
+.waqf-home .stats span:last-child{border:0}
+.waqf-home main>h2{margin:1.78rem 0 .35rem;font-size:1.58rem;line-height:1.3}
+.waqf-home .cats{gap:0 1.08rem;margin-top:.28rem;border-bottom:1px solid var(--paper-line)}
+.waqf-home .cats a{display:block;position:relative;background:none;border:0;border-top:1px solid var(--paper-line);border-radius:0;box-shadow:none;padding:.6rem .03rem;line-height:1.4;transform:none;font-size:1.06rem}
+.waqf-home .cats a span{display:none}
+.waqf-home .cats a small{margin-top:.26rem}
+.waqf-home .cats a:hover,.waqf-home .cats a:focus-visible{color:var(--pri2);text-decoration:underline}
+.waqf-home .cats a:after{content:"";position:absolute;inset-inline-end:.13rem;bottom:.66rem;width:6px;height:6px;border-bottom:1px solid var(--gold);border-left:1px solid var(--gold);transform:rotate(45deg)}
+html[dir=ltr] .waqf-home .cats a:after{transform:rotate(225deg)}
+.waqf-home .shelf{padding-top:.35rem}
+.waqf-home .cvw:after{content:none}
+.waqf-home .cv{border-radius:3px 6px 6px 3px;box-shadow:0 6px 12px #101b1620}
+.waqf-home .card{background:var(--reading-surface);border-radius:9px;box-shadow:none;margin-top:1.35rem}
+@media(min-width:700px){
+ .waqf-home main{padding-top:.72rem}
+ .waqf-home .hero{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-areas:"copy art" "waqf art" "stats art";text-align:start;justify-items:start;padding:3rem clamp(2rem,5.2vw,4rem);border-radius:11px;margin-inline:0;min-height:455px}
+ .waqf-home .hero-copy,.waqf-home .waqf{width:100%;margin-inline:0}
+ .waqf-home .hero-kicker,.waqf-home .stats{justify-content:flex-start}
+ .waqf-home .hero-kicker:after{display:none}
+ .waqf-home .hero .tag,.waqf-home .hero .search{margin-inline:0}
+ .waqf-home .library-art{width:100%;max-width:650px;margin:0}
+ .waqf-home .stats{width:100%}
+ .waqf-home .stats span{justify-content:flex-start;padding-inline-start:.24rem}
+ .waqf-home .cats{gap:0 1.7rem}
+}
+@media(max-width:355px){.top .icon-btn{width:31px}.top #langBtn{padding-inline:.25rem!important}.brand img{width:25px;height:25px}.waqf-home .hero{padding-top:1.5rem}.waqf-home .hero h1{font-size:2.45rem}}
