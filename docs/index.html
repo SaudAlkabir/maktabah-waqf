@@ -26,7 +26,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/naskh.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="app.css?v=10">
 <script>try{if(localStorage.getItem('lang')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr';document.write('<link rel="stylesheet" href="en.css?v=11"><script src="en.js?v=12"><\/script>')}var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;var f=localStorage.getItem('fs');if(f)document.documentElement.style.setProperty('--fs',f+'px')}catch(e){}</script>
 </head>
 <body>
@@ -34,9 +34,9 @@
   <a class="brand" href="#/"><img src="icon.svg" alt="" width="32" height="32"><span>مكتبة الوقف</span></a>
   <div class="top-actions">
     <button class="icon-btn" id="langBtn" type="button" lang="en" aria-label="English" title="English" style="width:auto;padding:0 .65rem;font-size:.85rem;font-weight:700">English</button>
-    <a class="icon-btn" href="#/books" aria-label="بحث في الكتب">🔍</a>
-    <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي">🌓</button>
-    <button class="icon-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+    <a class="icon-btn" href="#/books" aria-label="بحث في الكتب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.6"/><path d="m15 15 5 5"/></svg></a>
+    <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true"><path d="M20.8 15A9.1 9.1 0 0 1 9 3.2 9.1 9.1 0 1 0 20.8 15Z"/></svg></button>
+    <button class="icon-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
 <nav class="drawer" id="drawer" hidden>
@@ -49,13 +49,13 @@
 </nav>
 <main id="app" tabindex="-1"><div class="loading">جاري التحميل…</div></main>
 <nav class="bottom-nav">
-  <a href="#/" data-r="home"><span>🏠</span>الرئيسية</a>
-  <a href="#/books" data-r="books"><span>📚</span>الكتب</a>
-  <a href="#/local" data-r="local"><span>📂</span>من جهازي</a>
-  <a href="#/mine" data-r="mine"><span>🔖</span>قراءاتي</a>
+  <a href="#/" data-r="home"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h12v-9M10 19v-5h4v5"/></svg></span>الرئيسية</a>
+  <a href="#/books" data-r="books"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true"><path d="M12 6v14m0-14C9 4 6 4 3 5v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z"/></svg></span>الكتب</a>
+  <a href="#/local" data-r="local"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M11 17h2"/></svg></span>من جهازي</a>
+  <a href="#/mine" data-r="mine"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4Z"/></svg></span>قراءاتي</a>
 </nav>
 <footer class="foot">جهد فردي قد يقع فيه الخطأ، ويحتاج إلى مراجعة أهل العلم · <a href="#/about">منهج المكتبة</a> · لاقتراح كتاب أو تصحيح خطأ: <a href="mailto:smfy.youforever@gmail.com?subject=%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%88%D9%82%D9%81" dir="ltr">smfy.youforever@gmail.com</a></footer>
 <script src="data.js?v=12"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
