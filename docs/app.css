@@ -180,7 +180,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .bottom-nav a span{line-height:0}
 .bottom-nav a.on svg{stroke-width:2.25}
 body.waqf-home main{max-width:1140px;padding-top:0}
-.waqf-home .hero{margin-inline:-.9rem;background:radial-gradient(ellipse at 35% 96%,#354034 0%,transparent 46%),linear-gradient(151deg,var(--moss),#12211a 58%,#25362a);border:none;border-radius:0;box-shadow:none;color:var(--hero-ink);isolation:isolate;padding:2.3rem clamp(1rem,6vw,3rem) 1.5rem;display:grid;grid-template-areas:"copy" "art" "waqf" "stats";text-align:center;align-items:center;justify-items:center}
+.waqf-home .hero{margin-inline:-.9rem;background:radial-gradient(ellipse at 35% 96%,#354034 0%,transparent 46%),linear-gradient(151deg,var(--moss),#12211a 58%,#25362a);border:none;border-radius:0;box-shadow:none;color:var(--hero-ink);isolation:isolate;padding:2.3rem clamp(1rem,6vw,3rem) 1.5rem;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art" "waqf" "stats";text-align:center;align-items:center;justify-items:center}
 .waqf-home .hero:before{background:repeating-linear-gradient(129deg,transparent 0 8px,#e4b86b11 9px,transparent 10px);opacity:.17;pointer-events:none;z-index:-1}
 .waqf-home .hero-copy{grid-area:copy;width:min(100%,33rem);z-index:1}
 .waqf-home .hero-kicker{display:flex;gap:.55rem;justify-content:center;align-items:center;color:var(--brass);font-size:.83rem;letter-spacing:.02em;margin:0 auto .4rem;font-weight:700}
@@ -212,7 +212,7 @@ html[dir=ltr] .waqf-home .cats a:after{transform:rotate(225deg)}
 .waqf-home .cv{border-radius:3px 6px 6px 3px;box-shadow:0 6px 12px #101b1620}
 .waqf-home .card{background:var(--reading-surface);border-radius:9px;box-shadow:none;margin-top:1.35rem}
 @media(min-width:700px){
- .waqf-home main{padding-top:.72rem}
+ body.waqf-home main{padding-top:.72rem}
  .waqf-home .hero{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-areas:"copy art" "waqf art" "stats art";text-align:start;justify-items:start;padding:3rem clamp(2rem,5.2vw,4rem);border-radius:11px;margin-inline:0;min-height:455px}
  .waqf-home .hero-copy,.waqf-home .waqf{width:100%;margin-inline:0}
  .waqf-home .hero-kicker,.waqf-home .stats{justify-content:flex-start}
@@ -224,3 +224,7 @@ html[dir=ltr] .waqf-home .cats a:after{transform:rotate(225deg)}
  .waqf-home .cats{gap:0 1.7rem}
 }
 @media(max-width:355px){.top .icon-btn{width:31px}.top #langBtn{padding-inline:.25rem!important}.brand img{width:25px;height:25px}.waqf-home .hero{padding-top:1.5rem}.waqf-home .hero h1{font-size:2.45rem}}
+
+/* Size visual content inside the grid on narrow touch screens. */
+.waqf-home .hero-copy,.waqf-home .library-art,.waqf-home .waqf,.waqf-home .stats{min-width:0}
+.waqf-home .library-art g[stroke='#ccad71'] path{display:none}
