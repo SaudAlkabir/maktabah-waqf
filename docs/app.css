@@ -232,3 +232,26 @@ html[dir=ltr] .waqf-home .cats a:after{transform:rotate(225deg)}
 /* Preserve the original dedication and give it space in the opening. */
 .waqf-home .waqf{border-top-color:#dbbe8475;font-size:1.04rem}
 @media(max-width:699px){.waqf-home .hero{grid-template-areas:"copy" "waqf" "art" "stats"}.waqf-home .waqf{max-width:26rem;margin:.9rem auto .14rem}.waqf-home .library-art{margin-top:-.12rem}}
+/* Editorial library interiors. */
+body:not(.waqf-home):not(.reading) main{padding-top:clamp(1.2rem,4vw,2.4rem)}
+body:not(.waqf-home) main>h1{font-size:clamp(1.9rem,6.6vw,3.4rem);letter-spacing:-.025em;line-height:1.2;padding-bottom:.55rem;border-bottom:1px solid var(--paper-line);margin-bottom:1rem}
+body:not(.waqf-home) main>.search{margin-inline:0;max-width:100%}
+body:not(.waqf-home) .search input{border-radius:8px;min-height:48px;background:var(--reading-surface)}
+body:not(.waqf-home) .chips{gap:.5rem;scrollbar-width:thin;border-bottom:1px solid var(--paper-line);margin:.8rem 0}
+body:not(.waqf-home) .chips a,body:not(.waqf-home) .chips button{border-radius:6px}
+body:not(.waqf-home) .shelf{gap:1.15rem;row-gap:1.45rem}
+body:not(.waqf-home) .vol{border-bottom:1px solid var(--paper-line);padding-block-end:.7rem}
+body:not(.waqf-home) .cvw:after{content:none}
+body:not(.waqf-home) .cv{border-radius:3px 6px 6px 3px;box-shadow:0 7px 14px #10191222}
+body:not(.waqf-home) .card{background:var(--reading-surface);border-radius:9px;box-shadow:none;padding:clamp(.85rem,3vw,1.45rem)}
+body:not(.waqf-home) .bhead{padding:clamp(.85rem,3vw,1.65rem);border-block:1px solid var(--paper-line);gap:1.25rem;background:var(--reading-surface)}
+body:not(.waqf-home) .binfo{min-width:0}
+body:not(.waqf-home) .binfo h1{font-size:clamp(1.55rem,6.7vw,2.8rem);line-height:1.25;overflow-wrap:anywhere}
+body:not(.waqf-home) .bcov img{border-radius:4px 8px 8px 4px;box-shadow:0 9px 20px #10191224}
+body:not(.waqf-home) .actions a,body:not(.waqf-home) .actions button,body:not(.waqf-home) .vf input{border-radius:7px}
+body:not(.waqf-home) .rdorar summary,body:not(.waqf-home) .hl a{border-radius:6px}
+body.reading .rbar{box-shadow:0 3px 10px #101b1620;padding:.5rem}
+body.reading .rbar button,body.reading .rbar a,body.reading .rbar input{border-radius:6px}
+body.reading .rtitle{padding-block:.48rem;color:var(--ink);font-size:1.23rem}
+body.reading .stage{padding-block:.75rem}
+@media(max-width:390px){body:not(.waqf-home) .shelf{column-gap:.68rem}body.reading .rbar{gap:.25rem}}
