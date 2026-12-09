@@ -232,3 +232,90 @@ html[dir=ltr] .waqf-home .cats a:after{transform:rotate(225deg)}
 /* Preserve the original dedication and give it space in the opening. */
 .waqf-home .waqf{border-top-color:#dbbe8475;font-size:1.04rem}
 @media(max-width:699px){.waqf-home .hero{grid-template-areas:"copy" "waqf" "art" "stats"}.waqf-home .waqf{max-width:26rem;margin:.9rem auto .14rem}.waqf-home .library-art{margin-top:-.12rem}}
+
+
+/* Interior library system: presentational only. Keep all routes, query behavior and reader events intact. */
+:root{--i-forest:#152b23;--i-gold:#e6c68f;--i-rule:#d9cbb1;--i-surface:#fcf8ec;--i-well:#ece3d0;--i-strong:#253e31;--i-quieter:#74684f}
+[data-theme=dark]{--i-rule:#3c4b40;--i-surface:#1a261e;--i-well:#101a14;--i-strong:#add4b8;--i-quieter:#c1b595}
+body:not(.waqf-home):not(.reading) #app{padding-top:clamp(.95rem,3.2vw,2.5rem);padding-bottom:2.5rem}
+body:not(.waqf-home) #app>h1{font-size:clamp(1.9rem,1.15rem + 3.7vw,3.25rem);color:var(--ink);line-height:1.26;margin:0 0 .75rem;letter-spacing:-.025em;overflow-wrap:anywhere}
+body:not(.waqf-home) #app>h1:after{content:"";display:block;width:2.1rem;height:2px;margin-block:.6rem 0;background:var(--gold)}
+body:not(.waqf-home) #app>h2{font-size:clamp(1.3rem,1.12rem + 1vw,1.85rem);border-bottom:1px solid var(--i-rule);padding-block:0 .45rem;margin-block:1.8rem .85rem}
+body:not(.waqf-home) #app .btn{border-radius:6px;min-height:44px;box-shadow:none;transform:none}
+body:not(.waqf-home) #app .btn:hover{text-decoration:underline;text-underline-offset:.2em}
+body:not(.waqf-home) #app .card{border-color:var(--i-rule);background:var(--i-surface);border-radius:8px;box-shadow:none}
+body:not(.waqf-home) #app .empty{background:var(--i-surface);border:1px solid var(--i-rule);border-radius:8px;padding:1.4rem 1rem;margin:1rem 0}
+body:not(.waqf-home) #app .small{color:var(--muted)}
+/* Catalogue: an editorial search masthead; book covers, not badges, provide the image rhythm. */
+#app:has(>#bs)>h1{color:var(--hero-ink)!important;background:radial-gradient(ellipse at 18% 38%,#3a4736,#172b22 49%,#11231c);border-radius:10px 10px 0 0;padding:clamp(1.1rem,4vw,2rem) clamp(.85rem,4vw,2rem) .62rem;margin:0}
+#app:has(>#bs)>h1:after{background:var(--i-gold)!important}
+#bs.search{max-width:none;margin:0 0 .85rem;padding:.25rem clamp(.85rem,4vw,2rem) 1.18rem;background:linear-gradient(100deg,#25382b,#15271e);border-radius:0 0 10px 10px}
+#bs #q{min-height:2.75rem;background:#fff8e9;color:#1a2c22;border:1px solid #e3d2ae;border-radius:6px;padding:.35rem .75rem}
+#bs #q::placeholder{color:#5b665c;opacity:1}
+#cc.chips{gap:.4rem;flex-wrap:wrap;overflow:visible;white-space:normal;border-bottom:1px solid var(--i-rule);padding-block:0 .75rem}
+#cc.chips button{white-space:normal;max-width:100%;min-height:42px;flex:initial;background:var(--i-surface);border:1px solid var(--i-rule);border-radius:6px;padding:.27rem .66rem;font-size:.91rem;line-height:1.45;text-align:start}
+#cc.chips button:hover{border-color:var(--gold)}
+#cc.chips button.on{background:var(--i-forest);color:#fff3d8;border-color:var(--i-forest)}
+[data-theme=dark] #cc.chips button.on{background:#abd2b4;color:#14251b;border-color:#abd2b4}
+#cnt{margin:.75rem 0 .62rem}
+#app #res.shelf{gap:1.32rem clamp(.5rem,2.3vw,1.1rem)}
+#app :is(#res,#sv) .vol{height:100%;border-bottom:1px solid var(--i-rule);padding-bottom:.7rem}
+#app :is(#res,#sv) .cvw{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;background:var(--i-well);border:1px solid var(--i-rule);border-radius:8px;padding:7.5% 10%;overflow:hidden;aspect-ratio:5/6.5}
+#app :is(#res,#sv) .cvw:after{content:none}
+#app :is(#res,#sv) .cv{min-width:0;min-height:0;border-radius:3px;box-shadow:0 6px 12px #19181235;object-fit:contain;transform:none}
+#app :is(#res,#sv) .vol:hover .cv,#app :is(#res,#sv) .vol:focus-visible .cv{transform:scale(1.035)}
+#app :is(#res,#sv) .cvw .badge{top:6px;inset-inline-start:6px;font-size:.69rem;padding-inline:.35rem;max-width:calc(100% - 12px);white-space:normal;line-height:1.25;text-align:start;box-shadow:none}
+#app :is(#res,#sv) .vol>b{margin:.62rem 0 .17rem;font-size:1.04rem;line-height:1.4;overflow-wrap:anywhere}
+#app :is(#res,#sv) .vol>small{line-height:1.43;overflow-wrap:anywhere}
+/* Book: cover runs on dark field; title, reading actions and sourcing stay on paper. */
+#app:has(>.bhead)> .chips a{border-radius:6px;min-height:42px}
+#app .bhead{margin:.3rem 0 1.05rem;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;justify-items:stretch;border:1px solid var(--i-rule);border-radius:10px;overflow:hidden;background:var(--i-surface)}
+#app .bcov{display:grid;place-items:center;width:auto;padding:clamp(1.15rem,4vw,2.1rem);background:radial-gradient(ellipse at 49% 33%,#4d523e,#23362a 55%,#16281e);min-width:0}
+#app .cvbig{display:block;max-width:clamp(130px,34vw,225px);width:100%;height:auto;border-radius:4px;object-fit:contain;box-shadow:0 .65rem 1.3rem #060d08a6}
+#app .binfo{padding:clamp(1rem,3.3vw,2.05rem);min-width:0;align-self:center}
+#app .binfo h1{font-size:clamp(1.55rem,1.1rem + 2.4vw,2.65rem);line-height:1.27;color:var(--ink);margin:0 0 .42rem;overflow-wrap:anywhere}
+#app .binfo .meta{margin-bottom:.22rem}
+#app .binfo>p{max-width:59ch;line-height:1.67;margin:.78rem 0}
+#app .binfo .actions{gap:.45rem}
+#app .binfo .actions .btn{max-width:100%;white-space:normal;text-align:center}
+#app .binfo .actions:first-of-type .btn.pri{background:var(--i-forest);color:#fff3d8}
+[data-theme=dark] #app .binfo .actions:first-of-type .btn.pri{background:var(--pri);color:#06241b}
+#app .praise,#app .vbox{padding:clamp(.85rem,2.7vw,1.5rem)}
+#app .praise h2,#app .vbox h2,#app .card>h2{margin:0 0 .35rem;font-size:clamp(1.2rem,1.02rem + .9vw,1.65rem);line-height:1.4}
+#app .praise .era summary{color:var(--i-strong);border-bottom:1px solid var(--i-rule);padding-block:.58rem;line-height:1.5}
+#app .praise .recs li{border-inline-start:2px solid var(--i-rule);padding-inline:.72rem;margin:.7rem 0}
+#app .praise .recs a,#app .vbox a{overflow-wrap:anywhere;text-underline-offset:.17em}
+#app .hl a{border-radius:7px;min-height:46px}
+#app .hl .ht{min-width:0;overflow-wrap:anywhere}
+#app .vf input{border-radius:6px}
+@media(min-width:690px){#app .bhead{grid-template-columns:minmax(220px,.72fr) minmax(0,1.55fr)}}
+/* Saved reading, local-file entry, and library information. */
+#app:has(>#sv),#app:has(>.drop):not(:has(#cv)),body:not(.waqf-home) #app:has(.ded){max-width:940px}
+#app:has(>#sv)>p.small{margin:.35rem 0 1.05rem}
+#app:has(>#sv)>.list{gap:.6rem}
+#app:has(>#sv)>.list>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.23rem .7rem;align-items:center;border-inline-start:3px solid var(--gold);padding:.72rem .8rem}
+#app:has(>#sv)>.list>li>b{line-height:1.42;overflow-wrap:anywhere}
+#app:has(>#sv)>.list>li>.small{grid-column:1}
+#app:has(>#sv)>.list>li>.btn{grid-column:2;grid-row:1 / span 2;justify-self:end;max-width:14rem;text-align:center}
+@media(max-width:460px){#app:has(>#sv)>.list>li>.btn{grid-column:1;grid-row:auto;justify-self:start;max-width:100%;margin-top:.22rem}}
+#sv{min-height:3rem}
+#app .drop{border:1px dashed var(--gold);border-radius:10px;background:var(--i-surface);box-shadow:none;text-align:start;max-width:none;padding:clamp(1rem,5vw,2rem)}
+#app .drop[hidden]{display:none}
+#app .drop p{max-width:59ch}
+#app .drop #lf{display:block;max-width:100%;padding:.46rem;background:var(--i-well);color:var(--ink);border:1px solid var(--i-rule);border-radius:7px}
+#app .drop #lf::file-selector-button{font:inherit;color:#fff3d8;background:var(--i-forest);border:0;border-radius:5px;padding:.35rem .6rem;margin-inline-end:.55rem;min-height:42px;cursor:pointer}
+body:not(.waqf-home) #app:has(.ded)>.card{padding:clamp(.88rem,4vw,1.6rem)}
+body:not(.waqf-home) #app:has(.ded)>.card:first-of-type{border-inline-start:3px solid var(--gold)}
+body:not(.waqf-home) #app:has(.ded) .ded{margin:0 0 .72rem;color:var(--i-strong)}
+body:not(.waqf-home) #app:has(.ded) .ded b{color:var(--i-strong)}
+body:not(.waqf-home) #app:has(.ded) ul{padding-inline-start:1.25rem}
+body:not(.waqf-home) #app:has(.ded) li+li{margin-top:.34rem}
+body:not(.waqf-home) #app:has(.ded) a[href^="mailto:"]{overflow-wrap:anywhere}
+/* Reader chrome remains sticky. No changes to frame sizing or pagination logic. */
+#app .rtitle{font-size:clamp(1.05rem,.94rem + 1vw,1.55rem);line-height:1.45;margin:.35rem 0 .65rem;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+#app .rbar{background:var(--i-surface);border-block:1px solid var(--i-rule);gap:.22rem;padding:.42rem .47rem}
+#app .rbar :is(button,a,input){border-color:var(--i-rule);border-radius:6px}
+#app .rbar :is(button,a){min-height:42px}
+#app .rbar :is(button,a):is(:hover,:focus-visible){border-color:var(--gold)}
+#app .rbar #bm.on{background:var(--i-forest);color:#fff3d8;border-color:var(--i-forest)}
+#app .rdorar summary{border-color:var(--i-rule);border-radius:7px;background:var(--i-surface)}
