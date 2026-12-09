@@ -203,6 +203,7 @@ function route(){var h=location.hash.replace(/^#\/?/,''),qs='',i=h.indexOf('?');
  if(V&&p[0]!=='read'&&p[0]!=='local'){if(V.doc){try{V.doc.destroy()}catch(e){}}V=null}
  if(p[0]==='read'&&V&&V.doc&&V.meta.id===p[1])return;
  switch(p[0]){case'':home();break;case'books':books(p[1],q.q,q.l);break;case'book':book(p[1]);break;case'read':read(p[1],p[2]);break;case'local':local();break;case'mine':mine();break;case'about':about();break;default:notFound()}
+ document.documentElement.classList.remove('opening','opening-home');
  if(p[0]!=='books'||!q.q)window.scrollTo(0,0);closeMenu()}
 var mb=document.getElementById('menuBtn'),dr=document.getElementById('drawer');
 function closeMenu(){dr.hidden=true;mb.setAttribute('aria-expanded','false')}
