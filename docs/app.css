@@ -228,3 +228,7 @@ html[dir=ltr] .waqf-home .cats a:after{transform:rotate(225deg)}
 /* Size visual content inside the grid on narrow touch screens. */
 .waqf-home .hero-copy,.waqf-home .library-art,.waqf-home .waqf,.waqf-home .stats{min-width:0}
 .waqf-home .library-art g[stroke='#ccad71'] path{display:none}
+
+/* Preserve the original dedication and give it space in the opening. */
+.waqf-home .waqf{border-top-color:#dbbe8475;font-size:1.04rem}
+@media(max-width:699px){.waqf-home .hero{grid-template-areas:"copy" "waqf" "art" "stats"}.waqf-home .waqf{max-width:26rem;margin:.9rem auto .14rem}.waqf-home .library-art{margin-top:-.12rem}}
